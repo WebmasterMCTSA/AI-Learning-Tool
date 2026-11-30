@@ -1454,7 +1454,34 @@
       }
 
     </style>
-  </head>
+  
+<style id="presentation-overrides">
+  body { padding-top:60px; }
+  .nav-links, .player-mini, .menu-btn, .totop { display:none !important; }
+  #home, #guide, #academy, #dashboard { display:none !important; }
+  #game { display:none; max-width:1000px; margin:auto; }
+  #game.presentation-unlocked { display:block; }
+  #presentation {
+    min-height:calc(100vh - 60px); display:flex; align-items:center; justify-content:center;
+    padding:34px 18px 54px;
+  }
+  .pres-shell { width:min(760px,100%); }
+  .pres-top { display:flex; justify-content:space-between; gap:12px; color:var(--mut);
+    font-size:12px; text-transform:uppercase; letter-spacing:.08em; margin-bottom:18px; }
+  .pres-track { height:7px; background:var(--soft); border:1px solid var(--line); margin-bottom:30px; overflow:hidden; }
+  .pres-track span { display:block; height:100%; width:0; background:var(--gold); transition:width .2s; }
+  .pres-slide { background:var(--soft); border:1px solid var(--line); border-top:5px solid var(--gold);
+    border-radius:14px; padding:clamp(24px,5vw,48px); min-height:330px; display:flex; flex-direction:column; justify-content:center; }
+  .pres-kicker { color:var(--red); font:700 12px ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase; margin-bottom:18px; }
+  .pres-slide h1 { font-size:clamp(32px,6vw,54px); margin-bottom:18px; line-height:1.08; }
+  .pres-slide p { color:var(--mut); font-size:clamp(17px,2.4vw,21px); max-width:58ch; }
+  .pres-tip { margin-top:24px; padding:14px 16px; border-left:4px solid var(--gold); background:var(--bg); color:var(--fg); }
+  .pres-controls { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:20px; }
+  .pres-count { color:var(--mut); font-size:13px; }
+  @media(max-width:520px) { .pres-slide { min-height:300px; } .pres-controls .btn { padding:10px 12px; } }
+</style>
+
+</head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <nav class="navbar" aria-label="Main">
@@ -1474,6 +1501,25 @@
       <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">☰</button>
     </nav>
     <button class="totop" id="toTop" aria-label="Back to top" title="Back to top" onclick="scrollToSection('home')">↑</button>
+    
+<div id="presentation" aria-live="polite">
+  <div class="pres-shell">
+    <div class="pres-top"><span>PROJECT PEARL · AI PIRATE ACADEMY</span><span id="presPercent">0%</span></div>
+    <div class="pres-track"><span id="presProgress"></span></div>
+    <article class="pres-slide">
+      <div class="pres-kicker" id="presKicker">WELCOME ABOARD</div>
+      <h1 id="presTitle">Learn AI one step at a time.</h1>
+      <p id="presText">Click through each short slide. When you finish the lessons, the treasure game will unlock.</p>
+      <div class="pres-tip" id="presTip">No giant pages. Just one idea at a time.</div>
+    </article>
+    <div class="pres-controls">
+      <button class="btn btn-secondary" id="presBack" type="button">Back</button>
+      <span class="pres-count" id="presCount">Welcome</span>
+      <button class="btn btn-primary" id="presNext" type="button">Start learning</button>
+    </div>
+  </div>
+</div>
+
     <main id="main">
       <header class="hero" id="home">
         <div class="hero-content">
@@ -4123,7 +4169,48 @@
       })();
       renderAll();
     </script>
-  </body>
+  
+<script id="presentation-flow">
+(function(){
+ const rules = [
+  ["Be honest","If your teacher asks, explain how you used AI. Don’t claim AI-made work as your own.","Follow your teacher’s directions."],
+  ["Think first","Try the problem yourself before asking AI for help.","Use AI to explain confusing parts, quiz you, or give feedback."],
+  ["Check everything","AI can get facts wrong or invent sources.","Check important information with your textbook or a reliable website."],
+  ["Guard your privacy","Never enter passwords or private information into an AI tool.","Keep other people’s private information out too."],
+  ["Watch for bias","AI can repeat unfair stereotypes from the information it learned from.","Think about whose point of view might be missing."],
+  ["Follow the rules","Use AI only when your teacher or school allows it.","Be honest about how you used it."]
+ ];
+ const slides = [
+  {k:"WELCOME ABOARD",t:"Learn AI one step at a time.",p:"Click through each short slide. When you finish the lessons, the treasure game will unlock.",tip:"No giant pages. Just one idea at a time."},
+  ...rules.map((r,i)=>({k:"THE PIRATE CODE · RULE "+(i+1)+" OF 6",t:r[0],p:r[1],tip:r[2]}))
+ ];
+ if (Array.isArray(window.MODULES)) window.MODULES.forEach((m,i)=>{
+   m.lessons.forEach((l,j)=>slides.push({k:"AI TRAINING · MODULE "+(i+1)+" · PART "+(j+1)+" OF "+m.lessons.length,t:l[0],p:l[1],tip:"Remember this idea. You’ll use what you learned in the treasure game."}));
+ });
+ let current=0, unlocked=false;
+ const $=id=>document.getElementById(id);
+ function render(){
+  const x=slides[current], pct=Math.round((current/(slides.length))*100);
+  $("presKicker").textContent=x.k; $("presTitle").textContent=x.t;
+  $("presText").textContent=x.p; $("presTip").textContent=x.tip;
+  $("presProgress").style.width=pct+"%"; $("presPercent").textContent=pct+"%";
+  $("presCount").textContent=(current+1)+" of "+slides.length;
+  $("presBack").disabled=current===0;
+  $("presBack").style.opacity=current===0?".45":"1";
+  $("presNext").textContent=current===slides.length-1?"Unlock the game":"Next";
+ }
+ $("presBack").addEventListener("click",()=>{if(current>0){current--;render();}});
+ $("presNext").addEventListener("click",()=>{
+  if(current<slides.length-1){current++;render();return;}
+  $("presentation").style.display="none";
+  const game=$("game"); game.classList.add("presentation-unlocked");
+  game.scrollIntoView({behavior:"smooth"});
+ });
+ render();
+})();
+</script>
+
+</body>
 </html>
 code for fish game 
 Broadfoot, Hannah
