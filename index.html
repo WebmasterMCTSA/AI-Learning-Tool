@@ -1509,6 +1509,30 @@
     #game .neural-full { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:8px; }
   }
 </style>
+<style id="clearer-game">
+  #game .grid2 { grid-template-columns:minmax(0,2.4fr) minmax(250px,1fr); }
+  #game .neural-stat span { font-size:13px; font-weight:700; color:var(--fg); }
+  #game .neural-stat strong { font-size:30px; }
+  #game #hopRank { font-size:17px !important; line-height:1.3; display:block; }
+  #game .neural-message { color:var(--fg); font-size:16px; font-weight:700; }
+  #game #hopStart, #game #hopShop { flex:1; min-height:56px; font-size:17px; }
+  #game .howto { list-style:none; counter-reset:step; margin:8px 0 18px; }
+  #game .howto li { counter-increment:step; position:relative; padding:0 0 18px 48px; font-size:17px; }
+  #game .howto li::before { content:counter(step); position:absolute; left:0; top:0; width:34px; height:34px; border-radius:50%; background:var(--gold); color:var(--bg); display:grid; place-items:center; font-weight:800; }
+  #game .howto strong { display:block; }
+  #game .card > p { color:var(--fg); font-size:15px; }
+  #game .more { margin-top:18px; border-top:1px solid var(--line); padding-top:12px; }
+  #game .more summary { cursor:pointer; font-weight:700; min-height:32px; }
+  #game .more p { color:var(--mut); font-size:14px; margin-top:8px; }
+  #game .fq h4 { font-size:clamp(20px,2vw,26px); line-height:1.3; }
+  #game .fq .answer { font-size:17px; min-height:52px; }
+  #game .fq .result { font-size:16px; }
+  @media (min-width:901px) {
+    #diveBoard { height:max(480px, calc(100vh - 240px)); }
+  }
+  @media (max-width:900px) { #game .grid2 { grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:600px) { #game .neural-game { grid-template-columns:minmax(0,1fr); } #diveBoard { width:100%; height:auto; } }
+</style>
 </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -1785,12 +1809,19 @@
                 </div>
               </div>
             </div>
-            <p style="margin-top: 14px; color: var(--mut); font-size: 13px">
-              The ocean keeps going. A correct answer sends your bell down and may uncover treasure. A wrong answer uses an air tank and may leave you with junk. If you run out of air or choose to stop, the crew brings you back to the ship. You keep what you found. How deep can you go?
-            </p>
+            
           </div>
           <div class="card">
-            <h3>About the game</h3>
+            <h3>How to play</h3>
+            <ol class="howto">
+              <li><strong>Press Start</strong> and choose your grade.</li>
+              <li><strong>Answer the question.</strong> Right answers can find treasure. Wrong answers cost 1 air tank.</li>
+              <li><strong>Dive as deep as you can.</strong> You can stop any time, and you keep what you find.</li>
+            </ol>
+            <p><strong>Need a hint?</strong> Feed Zibble a cracker. <strong>Got gold?</strong> Visit the Shop.</p>
+            <details class="more">
+              <summary>More about the game</summary>
+            
             <p>
               You’re Captain Byte, searching the ocean for lost treasure in a brass diving bell. Choose your grade so the questions are at the right level. The dive has several sea zones, and questions get harder as you go deeper. Correct answers can uncover treasure; wrong answers may bring up junk. The Legendary Chest is hidden in the Abyssal Zone or deeper.
             </p>
@@ -1808,6 +1839,7 @@
               <li><b>Earn titles:</b> Cabin Boy, Deckhand, Buccaneer, First Mate, Captain, and finally <b>Pirate Legend</b>.</li>
               <li><b>Higher grades:</b> Questions are tougher, but the treasure is worth more gold and XP.</li>
             </ul>
+            </details>
           </div>
         </div>
       </section>
@@ -2407,6 +2439,10 @@
           H = 480,
           WY = 120,
           AIR = 4;
+        /* draw at 3x resolution so the picture and text stay sharp when enlarged */
+        cv.width = W * 3;
+        cv.height = H * 3;
+        ctx.setTransform(3, 0, 0, 3, 0, 0);
         /* the sea has no floor: it is split into stages, and the last one repeats forever */
         const TOP = WY + 60,
           STAGE_H = 540,
@@ -4000,7 +4036,7 @@
               top = Math.max(0, sy(WY));
             const og = ctx.createRadialGradient(bxs, bys, 40, bxs, bys, R);
             og.addColorStop(0, "rgba(1,6,12,0)");
-            og.addColorStop(1, "rgba(1,6,12," + (0.1 + 0.55 * f) + ")");
+            og.addColorStop(1, "rgba(1,6,12," + (0.05 + 0.38 * f) + ")");
             ctx.fillStyle = og;
             ctx.fillRect(0, top, W, H - top);
             drawLife(2, sy);
@@ -4073,7 +4109,7 @@
           /* HUD */ ctx.fillStyle = "rgba(5,12,18,.78)";
           ctx.fillRect(0, 0, W, 26);
           ctx.fillStyle = P.gd;
-          ctx.font = "11px ui-monospace,Menlo,Consolas,monospace";
+          ctx.font = "bold 12px Helvetica,Arial,sans-serif";
           ctx.textAlign = "left";
           ctx.fillText(fmt(metersAt(by)) + " · " + STAGES[stageAt(by)].n, 8, 17);
           for (let k = 0; k < AIR; k++) {
@@ -4126,15 +4162,16 @@
             ctx.restore();
           }
           if (mode === "idle") {
-            ctx.fillStyle = "rgba(11,27,38,.86)";
+            ctx.fillStyle = "rgba(11,27,38,.45)";
             ctx.fillRect(0, 0, W, H);
             ctx.textAlign = "center";
             ctx.fillStyle = P.gd;
-            ctx.font = "bold 24px Palatino,Georgia,serif";
+            ctx.font = "bold 32px Palatino,Georgia,serif";
             ctx.fillText("TREASURE DIVE", W / 2, H / 2 - 6);
             ctx.fillStyle = P.mut;
-            ctx.font = "13px Helvetica,Arial,sans-serif";
-            ctx.fillText("Pick your grade · Press Start", W / 2, H / 2 + 20);
+            ctx.fillStyle = P.wh;
+            ctx.font = "bold 17px Helvetica,Arial,sans-serif";
+            ctx.fillText("Press START to play", W / 2, H / 2 + 28);
           }
         }
         function loop(t) {
