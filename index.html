@@ -849,6 +849,43 @@
         background: var(--soft);
         border-color: var(--gold);
       }
+      .grade-choice {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        text-align: left;
+      }
+      .grade-number {
+        flex: 0 0 auto;
+        color: var(--gold);
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      .grade-description {
+        flex: 1 1 auto;
+        color: var(--text);
+      }
+      .grade-reward {
+        flex: 0 0 auto;
+        color: var(--muted);
+        font-size: 13px;
+        white-space: nowrap;
+      }
+      @media (max-width: 520px) {
+        .grade-choice {
+          align-items: flex-start;
+          flex-wrap: wrap;
+          gap: 6px 12px;
+        }
+        .grade-description {
+          flex-basis: 100%;
+          order: 3;
+        }
+        .grade-reward {
+          margin-left: auto;
+        }
+      }
       .answer:disabled {
         cursor: default;
       }
@@ -1817,7 +1854,7 @@
         const rl = $("rankList");
         rl.textContent = "";
         RANKS.forEach((r, k) => {
-          rl.appendChild(h("span", (k <= i ? "got" : "") + (k === RANKS.length - 1 ? " legend" : ""), r[1] + " Â· " + r[0] + " XP"));
+          rl.appendChild(h("span", (k <= i ? "got" : "") + (k === RANKS.length - 1 ? " legend" : ""), r[1] + " · " + r[0] + " XP"));
         });
         const dn = Object.keys(sv.done).filter((k) => sv.done[k]).length;
         $("readiness").textContent = Math.round((dn / MODULES.length) * 100) + "%";
@@ -1875,7 +1912,7 @@
           q = m.q[qi],
           c = $("lessonContent");
         c.textContent = "";
-        c.appendChild(h("div", "section-label", "Knowledge check Â· Module " + (mi + 1)));
+        c.appendChild(h("div", "section-label", "Knowledge check · Module " + (mi + 1)));
         c.appendChild(h("h2", "", m.t));
         const dots = h("div", "dots");
         m.q.forEach((_, k) => dots.appendChild(h("div", "dot" + (k < qi ? " done" : k === qi ? " now" : ""))));
@@ -2878,7 +2915,7 @@
           $("hopCrackers").textContent = sv.crackers;
           $("hopGold").textContent = sv.gold;
           $("hopTreasure").textContent = sv.treasures.length + "/8";
-          $("hopRank").textContent = rankName() + " Â· " + sv.xp + " XP";
+          $("hopRank").textContent = rankName() + " · " + sv.xp + " XP";
         };
         const stats = window.gameStats;
         function box() {
@@ -3177,10 +3214,16 @@
           mode = "menu";
           popup = null;
           const b = box();
-          b.appendChild(h("div", "quiz-meta", rankName() + " Â· " + sv.xp + " XP Â· " + sv.gold + " gold"));
-          b.appendChild(h("h4", "", "Choose your grade level"));
-          b.appendChild(h("div", "lesson-intro", "There is no sea floor. Questions get harder as you sink."));
-          GR.forEach((g) => b.appendChild(btn("answer", "Grade " + g.g + " Â· " + g.sub + " Â· treasure ×" + g.gm, () => begin(g))));
+          b.appendChild(h("div", "quiz-meta", rankName() + " · " + sv.xp + " XP · " + sv.gold + " gold"));
+          b.appendChild(h("h4", "", "Choose your grade"));
+          b.appendChild(h("div", "lesson-intro", "Pick the level that fits you. Questions get harder as you dive."));
+          GR.forEach((g) => {
+            const choice = btn("answer grade-choice", "", () => begin(g));
+            choice.appendChild(h("span", "grade-number", "Grade " + g.g));
+            choice.appendChild(h("span", "grade-description", g.sub));
+            choice.appendChild(h("span", "grade-reward", "Treasure ×" + g.gm));
+            b.appendChild(choice);
+          });
           b.appendChild(btn("btn btn-secondary", "Costume shop", () => shop(menu)));
           say("Pick a grade level to start diving.");
           stats();
@@ -3255,7 +3298,7 @@
         function showQ(q) {
           mode = "quiz";
           const b = box();
-          b.appendChild(h("div", "quiz-meta", "Grade " + gr.g + " Â· Dive " + (level + 1) + " Â· " + DIFF[curD] + " Â· Air " + air));
+          b.appendChild(h("div", "quiz-meta", "Grade " + gr.g + " · Dive " + (level + 1) + " · " + DIFF[curD] + " · Air " + air));
           b.appendChild(h("h4", "", q[0]));
           const opts = shuffle(q[1].map((t, i) => ({ t, ok: i === q[2] }))),
             list = h("div");
@@ -3447,7 +3490,7 @@
         }
         function renderShop(sc) {
           const b = box();
-          b.appendChild(h("div", "quiz-meta", "Costume shop Â· " + sv.gold + " gold"));
+          b.appendChild(h("div", "quiz-meta", "Costume shop · " + sv.gold + " gold"));
           const pv = document.createElement("canvas");
           pv.width = pv.height = 96;
           pv.style.cssText = "display:block;margin:8px 0;border:1px solid var(--line)";
@@ -3460,7 +3503,7 @@
             const row = h("div", "shop-item"),
               own = sv.owned.includes(it.id),
               on = sv.worn[it.slot] === it.id;
-            row.appendChild(h("span", "", it.n + " Â· " + (own ? "owned" : it.p + " gold")));
+            row.appendChild(h("span", "", it.n + " · " + (own ? "owned" : it.p + " gold")));
             const bt = btn("btn btn-secondary", own ? (on ? "Remove" : "Wear") : "Buy", () => {
               if (!own) {
                 if (sv.gold < it.p) return;
@@ -3690,7 +3733,7 @@
           ctx.fillStyle = P.gd;
           ctx.font = "11px ui-monospace,Menlo,Consolas,monospace";
           ctx.textAlign = "left";
-          ctx.fillText(fmt(metersAt(by)) + " Â· " + STAGES[stageAt(by)].n, 8, 17);
+          ctx.fillText(fmt(metersAt(by)) + " · " + STAGES[stageAt(by)].n, 8, 17);
           for (let k = 0; k < AIR; k++) {
             ctx.fillStyle = k < air ? "#6fd1a0" : "rgba(243,231,201,.25)";
             ctx.beginPath();
@@ -3749,7 +3792,7 @@
             ctx.fillText("TREASURE DIVE", W / 2, H / 2 - 6);
             ctx.fillStyle = P.mut;
             ctx.font = "13px Helvetica,Arial,sans-serif";
-            ctx.fillText("Pick your grade Â· Press Start", W / 2, H / 2 + 20);
+            ctx.fillText("Pick your grade · Press Start", W / 2, H / 2 + 20);
           }
         }
         function loop(t) {
@@ -3798,3 +3841,7 @@
     </script>
   </body>
 </html>
+code for fish game 
+Broadfoot, Hannah
+
+Crabtree, Collin
