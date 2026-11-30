@@ -1169,6 +1169,290 @@
           scroll-behavior: auto !important;
         }
       }
+    
+      /* SIMPLIFIED, LESS-CLUTTERED LAYOUT */
+      body {
+        background-image: none;
+        line-height: 1.6;
+      }
+      .navbar {
+        height: 60px;
+        border-bottom-width: 2px;
+        gap: 12px;
+      }
+      body { padding-top: 60px; }
+      .nav-links {
+        gap: clamp(10px, 1.8vw, 22px);
+      }
+      .nav-links a {
+        font-size: 12px;
+        letter-spacing: 0.03em;
+        border-bottom-width: 2px;
+      }
+      .player-mini {
+        font-size: 11px;
+        letter-spacing: 0;
+      }
+      .logo strong {
+        font-size: 16px;
+        letter-spacing: 0;
+      }
+      .logo span {
+        letter-spacing: 0.04em;
+      }
+      section {
+        padding-top: 52px;
+        padding-bottom: 52px;
+        border-top: 1px solid var(--line);
+      }
+      .section-heading {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        margin-bottom: 28px;
+        align-items: start;
+      }
+      .section-heading .eyebrow {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+      .section-heading h2 {
+        font-size: clamp(30px, 4.4vw, 48px);
+        line-height: 1.12;
+        max-width: 18ch;
+      }
+      .section-heading p {
+        font-size: 15px;
+        max-width: 62ch;
+      }
+      .hero {
+        grid-template-columns: minmax(0, 1.2fr) minmax(220px, .8fr);
+        gap: 28px;
+        align-items: center;
+        padding-top: 44px;
+        padding-bottom: 44px;
+      }
+      .hero h1 {
+        font-size: clamp(42px, 6vw, 76px);
+        margin-bottom: 20px;
+        line-height: 1;
+      }
+      .hero p {
+        font-size: 17px;
+        max-width: 54ch;
+        margin-bottom: 20px;
+      }
+      .hero-art {
+        max-width: 320px;
+      }
+      .hero-meta {
+        margin-top: 20px;
+        border-top-width: 1px;
+      }
+      .hero-meta span {
+        padding-top: 10px;
+        font-size: 11px;
+      }
+      .hero-meta strong {
+        font-size: 23px;
+      }
+      .btn {
+        border-radius: 6px;
+        letter-spacing: .04em;
+        padding: 11px 17px;
+        font-size: 12px;
+      }
+      .rules {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .rules li {
+        background: var(--soft);
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--gold);
+        border-radius: 8px;
+        padding: 16px;
+      }
+      .rules li::before {
+        font-size: 28px;
+        margin-bottom: 10px;
+      }
+      .rules h3 {
+        font-size: 18px;
+        margin-bottom: 6px;
+      }
+      .rules p {
+        font-size: 14px;
+        line-height: 1.55;
+      }
+      .eq {
+        gap: 18px;
+        margin-top: 28px;
+      }
+      .example {
+        font-size: 14px;
+        padding: 10px 0 10px 12px;
+      }
+      #moduleGrid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+        gap: 14px;
+        border: 0;
+      }
+      .module-card {
+        background: var(--soft);
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--gold);
+        border-radius: 8px;
+        padding: 18px;
+      }
+      .module-number {
+        margin-bottom: 14px;
+        letter-spacing: .06em;
+      }
+      .module-card h3 {
+        font-size: 20px;
+      }
+      .module-card p {
+        line-height: 1.55;
+      }
+      .dash {
+        gap: 18px;
+      }
+      .card {
+        background: var(--soft);
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--gold);
+        border-radius: 8px;
+        padding: 18px;
+      }
+      .card h3 {
+        font-size: 19px;
+        margin-bottom: 10px;
+      }
+      .xp-top h3 {
+        font-size: clamp(24px, 3vw, 38px);
+      }
+      .xp-top strong {
+        font-size: 22px;
+      }
+      #readiness {
+        font-size: clamp(56px, 7vw, 84px);
+      }
+      .stat strong {
+        font-size: 32px;
+      }
+      .badges {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 10px;
+      }
+      .badge {
+        background: var(--bg);
+        border-radius: 6px;
+        padding: 12px;
+      }
+      .grid2 {
+        gap: 22px;
+      }
+      .neural-game {
+        grid-template-columns: minmax(0, 1fr) 150px;
+        gap: 14px;
+      }
+      .neural-board-wrap {
+        border-radius: 8px;
+        padding: 8px;
+      }
+      .neural-side {
+        gap: 8px;
+      }
+      .neural-stat {
+        border-top-width: 2px;
+      }
+      .neural-stat strong {
+        font-size: 24px;
+      }
+      .glist {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .modal-content {
+        border-radius: 10px;
+        padding: 26px;
+      }
+      .answer {
+        border-radius: 6px;
+        min-height: 46px;
+        padding: 11px 13px;
+        font-size: 14px;
+      }
+      .lesson-box {
+        padding: 12px 0;
+      }
+      .lesson-box h4 {
+        font-size: 17px;
+      }
+      .lesson-box p {
+        line-height: 1.55;
+      }
+      .zibble-bubble {
+        border-radius: 10px;
+        box-shadow: 0 8px 24px rgba(0,0,0,.18);
+      }
+      .zibble-avatar {
+        border-radius: 50%;
+      }
+      footer {
+        letter-spacing: .03em;
+      }
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .hero-art {
+          max-width: 220px;
+          margin-inline: auto;
+        }
+        .rules {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .neural-game {
+          grid-template-columns: minmax(0, 1fr) 150px;
+        }
+      }
+      @media (max-width: 600px) {
+        .hero {
+          padding-top: 30px;
+          padding-bottom: 32px;
+        }
+        .hero h1 {
+          font-size: clamp(38px, 12vw, 58px);
+        }
+        .hero-meta {
+          gap: 10px;
+        }
+        .hero-meta span {
+          padding-right: 8px;
+        }
+        .rules,
+        .eq,
+        .dash {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .rules li {
+          padding: 14px;
+        }
+        .card {
+          padding: 15px;
+        }
+        .neural-game {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .neural-side {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .nav-links a {
+          letter-spacing: 0;
+        }
+      }
+
     </style>
   </head>
   <body>
@@ -1196,7 +1480,7 @@
           <span class="eyebrow">Captain’s log / Day 1 / Setting sail</span>
           <h1>Using AI well<br />is a <span>skill.</span></h1>
           <p>
-            Learn when AI can help with schoolwork and when using it crosses the line. Then climb into the diving bell and head underwater. Answer questions, find treasure, and earn gold for your captain.
+            Learn how to use AI responsibly, then test your skills in a treasure-diving game.
           </p>
           <div class="hero-buttons">
             <button class="btn btn-primary" id="heroStart" onclick="startNext()">Start Module 1</button>
@@ -1275,7 +1559,7 @@
           <span class="eyebrow">01 / The pirate code / Six rules</span>
           <h2 id="guideTitle">Six simple rules for using AI responsibly.</h2>
           <p>
-            These rules apply to writing, studying, coding, and more. Always follow your teacher’s directions and your school’s AI policy.
+            Use these six rules in class, while studying, and when working with AI. Follow your teacher’s directions.
           </p>
         </div>
         <ol class="rules">
@@ -1334,7 +1618,7 @@
           <span class="eyebrow">02 / Training / Deck duties</span>
           <h2 id="academyTitle">Five quick lessons.</h2>
           <p>
-            Work through the five modules in order. Pass each three-question check by getting at least two answers right to earn XP and a badge.
+            Complete each short lesson and pass its quiz to earn XP and a badge.
           </p>
         </div>
         <div id="moduleGrid"></div>
@@ -1394,7 +1678,7 @@
           <span class="eyebrow">04 / Treasure dive / AI seas</span>
           <h2 id="gameTitle">Dive deep for pirate treasure.</h2>
           <p>
-            Choose your grade, then answer AI questions as your diving bell descends. Correct answers can lead to treasure; wrong answers may turn up junk. Use your gold to buy gear for Captain Byte.
+            Choose your grade and answer questions to find treasure. Spend your gold on gear for Captain Byte.
           </p>
         </div>
         <div class="grid2">
