@@ -1481,6 +1481,34 @@
   @media(max-width:520px) { .pres-slide { min-height:300px; } .pres-controls .btn { padding:10px 12px; } }
 </style>
 
+<style id="fill-screen">
+  html, body { min-height:100%; }
+  body { padding-top:60px; }
+  #presentation { min-height:calc(100vh - 60px); min-height:calc(100dvh - 60px); align-items:stretch; padding:clamp(12px,2.5vh,28px) clamp(12px,3vw,48px) 116px; }
+  .pres-shell { width:100%; display:flex; flex-direction:column; }
+  .pres-top { margin-bottom:12px; font-size:clamp(12px,1.1vw,16px); }
+  .pres-track { flex:none; margin-bottom:clamp(14px,2.5vh,26px); }
+  .pres-slide { flex:1; min-height:300px; align-items:center; text-align:center; padding:clamp(20px,min(5vw,4vh),80px) clamp(20px,5vw,80px); }
+  .pres-kicker { font-size:clamp(12px,1.3vw,20px); }
+  .pres-slide h1 { font-size:clamp(34px,min(7vw,11vh),112px); }
+  .pres-slide p { font-size:clamp(18px,min(2.4vw,4.2vh),36px); max-width:40ch; }
+  .pres-tip { font-size:clamp(15px,min(1.7vw,3vh),24px); max-width:900px; width:100%; }
+  .pres-controls .btn { font-size:clamp(12px,1.2vw,18px); min-width:clamp(96px,12vw,200px); min-height:52px; }
+
+  #main > #game.presentation-unlocked { display:flex; flex-direction:column; width:100%; max-width:none; min-height:calc(100vh - 60px); min-height:calc(100dvh - 60px); margin:0; border:0; padding:20px clamp(12px,3vw,48px) 104px; }
+  #game .section-heading { margin-bottom:14px; gap:4px; }
+  #game .section-heading .eyebrow { display:none; }
+  #game .section-heading h2 { max-width:none; font-size:clamp(26px,3vw,48px); }
+  #game .grid2 { flex:1; align-items:stretch; }
+  @media (min-width:901px) {
+    #main > #game.presentation-unlocked { padding-right:116px; padding-bottom:12px; }
+    #game .section-heading p { max-width:none; }
+    #diveBoard { width:auto; max-width:100%; height:max(420px, calc(100vh - 380px)); }
+    #game .neural-game { grid-template-columns:minmax(0,1fr) 220px; }
+    #game .neural-side { grid-template-columns:repeat(2,minmax(0,1fr)); align-content:start; }
+    #game .neural-full { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:8px; }
+  }
+</style>
 </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -1783,18 +1811,6 @@
           </div>
         </div>
       </section>
-      <section>
-        <div class="cta">
-          <span class="eyebrow" style="grid-column: 1/-1; margin: 0">05 / Anchors aweigh</span>
-          <h2>Ready to put your AI skills to work?</h2>
-          <div>
-            <p style="color: var(--mut); max-width: 46ch; margin-bottom: 24px">
-              Finish the five modules, collect your badges, and see how much treasure you can find.
-            </p>
-            <button class="btn btn-primary" onclick="scrollToSection('dashboard')">Check my progress</button>
-          </div>
-        </div>
-      </section>
     </main>
     <div class="modal" id="lessonModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-content">
@@ -1806,7 +1822,7 @@
       <strong id="toastTitle"></strong>
       <div id="toastMessage"></div>
     </div>
-    <div class="zibble-widget" id="zibbleWidget" aria-label="Zibble assistant">
+    <div class="zibble-widget minimized" id="zibbleWidget" aria-label="Zibble assistant">
       <div class="zibble-bubble" id="zibbleBubble" role="status" aria-live="polite">
         <strong>Zibble / Ship’s parrot</strong>
         <p id="zibbleMessage">
@@ -1837,10 +1853,6 @@
         </button>
       </div>
     </div>
-    <footer>
-      <p><strong>Project Pearl</strong>, an AI learning portal for high school students</p>
-      <p>Fair winds and following seas</p>
-    </footer>
     <script>
       /* ================= CORE: save data, titles, badges, modules ================= */ const $ = (id) => document.getElementById(id);
       const h = (t, c, x) => {
@@ -4212,7 +4224,3 @@
 
 </body>
 </html>
-code for fish game 
-Broadfoot, Hannah
-
-Crabtree, Collin
