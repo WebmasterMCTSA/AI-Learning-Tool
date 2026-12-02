@@ -9,7 +9,7 @@
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f1e3bf;--card:#e4d1a1;--fg:#2a1a0e;--mut:#6b5336;--gold:#8a5a00;--red:#a8281b;--ok:#1c6b45;--bad:#a8281b;--line:#9c7f4d}}
 :root[data-theme="light"]{--bg:#f1e3bf;--card:#e4d1a1;--fg:#2a1a0e;--mut:#6b5336;--gold:#8a5a00;--red:#a8281b;--ok:#1c6b45;--bad:#a8281b;--line:#9c7f4d}
-{box-sizing:border-box;margin:0}
+*{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{background:var(--bg);color:var(--fg);font:16px/1.5 "Helvetica Neue",Arial,sans-serif;display:flex;flex-direction:column}
 h1,h2,h3{font-family:Palatino,Georgia,serif;line-height:1.1}
@@ -72,7 +72,7 @@ h2{font-size:clamp(30px,6vw,52px);margin-bottom:12px}
 @keyframes fly{0%{left:80px;opacity:1}100%{left:32px;top:34px;opacity:0;transform:scale(.2)}}@keyframes chomp{50%{transform:scale(1.15) rotate(-6deg)}}
 .bub{display:none;background:var(--bg);border:3px solid var(--gold);padding:8px 10px;font-size:13px;max-width:210px}.bub.show{display:block}
 .quip{position:fixed;top:64px;left:50%;transform:translate(-50%,-160px);background:var(--fg);color:var(--bg);padding:10px 16px;border-left:6px solid var(--red);z-index:9;max-width:min(92vw,420px);transition:transform .3s;font-style:italic}.quip.show{transform:translate(-50%,0)}
-@media(prefers-reduced-motion:reduce){{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -96,11 +96,11 @@ let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("sho
 function badge(id){if(!sv.badges[id]){sv.badges[id]=1;toast("🏅 Badge: "+BAD[id][0])}}
 function addXP(n){const b=rk();sv.xp+=n;if(rk()>b)toast("⚓ New title: "+RANKS[rk()][1]+"!");upd()}
 function upd(){
-if([1,2,3,4].every(i=>sv.seen[i]))badge("explorer");
-if(sv.total>=1000)badge("rich");
-if(Object.keys(sv.owned).filter(k=>sv.owned[k]>0).length>=3)badge("fleet");
-if(rk()===5)badge("legend");
-$("chip").innerHTML=RANKS[rk()][1]+" · <span>"+sv.xp+" XP</span>";$("ccount").textContent=sv.crackers;save()}
+ if([1,2,3,4].every(i=>sv.seen[i]))badge("explorer");
+ if(sv.total>=1000)badge("rich");
+ if(Object.keys(sv.owned).filter(k=>sv.owned[k]>0).length>=3)badge("fleet");
+ if(rk()===5)badge("legend");
+ $("chip").innerHTML=RANKS[rk()][1]+" · <span>"+sv.xp+" XP</span>";$("ccount").textContent=sv.crackers;save()}
 const rows=(a)=>a.map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("");
 const SL=[
 {t:"Welcome",h:()=>`<div class="eyebrow">Captain’s log · Day 1</div><h2>Using AI well<br>is a skill.</h2><p class="lead">Ahoy, matey! In a few short slides you’ll learn what AI is, how to use it for school without cheating yourself, and how to stay safe. Then play the pirate treasure-clicker to earn titles up to <b>Pirate Legend</b>.</p><div class="cards">${rows([["5 min","Short lessons, one idea per slide."],["Quiz","Pass the knowledge check for XP and a badge."],["Game","Answer questions to dig up doubloons."]])}</div><p class="lead" style="margin-top:16px;font-size:14px">Tip: use the arrow keys or the buttons below. Your school’s AI policy always comes first.</p>`},
@@ -109,34 +109,34 @@ const SL=[
 {t:"Tools & prompts",h:()=>`<div class="eyebrow">Lesson 3 of 4</div><h2>Tools &amp; better prompts</h2><p class="lead">Pick the right tool, make sure it’s allowed, then ask clearly.</p><div class="cards">${rows([["Tools","Chatbots explain and quiz. Translators, image makers, coding helpers and flashcard makers use AI too."],["Goal + context + format","“Explain the causes of the Civil War in 5 bullets for a 10th grader” beats “help”."],["Ask it to teach","Try “Explain step by step, then quiz me.” Follow up, because the first answer is a draft."]])}</div>`},
 {t:"Ethics",h:()=>`<div class="eyebrow">Lesson 4 of 4</div><h2>The pirate code</h2><p class="lead">Be honest, think first, check facts, guard privacy, watch for bias, follow the rules.</p><div class="cards"><div class="card good"><h3>What’s fine</h3><ul><li>Having AI explain a concept, then summarizing it yourself</li><li>Being quizzed before a test</li><li>Feedback on your own draft, which you revise yourself</li><li>Brainstorming, then researching your pick</li></ul></div><div class="card no"><h3>What’s not</h3><ul><li>Handing in AI work as your own</li><li>Using AI on a no-AI test</li><li>Citing sources you never checked</li><li>Fake images or messages of real people</li><li>Typing passwords or others’ private info</li></ul></div></div>`},
 {t:"Quiz",h:()=>`<div class="eyebrow">Knowledge check</div><h2>Test your skills</h2><div id="qz"></div>`,go:startQuiz},
-{t:"Progress",h:()=>{const i=rk(),n=RANKS[i+1],p=n?Math.round((sv.xp-RANKS[i][0])/(n[0]-RANKS[i][0])100):100;
-return `<div class="eyebrow">Ship’s log</div><h2>${RANKS[i].t||RANKS[i][1]}</h2><p class="lead">${sv.xp} XP${n?" · "+(n[0]-sv.xp)+" XP to "+n[1]:" · Top title reached!"}</p><div class="bar"><i style="width:${p}%"></i></div><div class="ranks">${RANKS.map((r,k)=>`<span class="${k<=i?"on":""}">${r[1]} · ${r[0]}</span>`).join("")}</div><div class="badges">${Object.keys(BAD).map(k=>`<div class="badge ${sv.badges[k]?"on":""}"><b>${sv.badges[k]?"🏅":"🔒"} ${BAD[k][0]}</b><br>${BAD[k][1]}</div>`).join("")}</div><p style="margin-top:16px"><button class="btn" onclick="if(confirm('Reset all progress?')){localStorage.removeItem(KEY);location.reload()}">Reset progress</button></p>`}},
+{t:"Progress",h:()=>{const i=rk(),n=RANKS[i+1],p=n?Math.round((sv.xp-RANKS[i][0])/(n[0]-RANKS[i][0])*100):100;
+ return `<div class="eyebrow">Ship’s log</div><h2>${RANKS[i].t||RANKS[i][1]}</h2><p class="lead">${sv.xp} XP${n?" · "+(n[0]-sv.xp)+" XP to "+n[1]:" · Top title reached!"}</p><div class="bar"><i style="width:${p}%"></i></div><div class="ranks">${RANKS.map((r,k)=>`<span class="${k<=i?"on":""}">${r[1]} · ${r[0]}</span>`).join("")}</div><div class="badges">${Object.keys(BAD).map(k=>`<div class="badge ${sv.badges[k]?"on":""}"><b>${sv.badges[k]?"🏅":"🔒"} ${BAD[k][0]}</b><br>${BAD[k][1]}</div>`).join("")}</div><p style="margin-top:16px"><button class="btn" onclick="if(confirm('Reset all progress?')){localStorage.removeItem(KEY);location.reload()}">Reset progress</button></p>`}},
 {t:"Game",h:()=>`<div class="eyebrow">Treasure clicker</div><h2>Pirate Gold Rush</h2><div id="gm"></div>`,go:buildGame}
 ];
 SL[6].h0=SL[6].h;
 let cur=0;
 function go(i){cur=Math.max(0,Math.min(SL.length-1,i));const s=SL[cur];
-const m=$("main");m.innerHTML='<div class="slide">'+s.h()+'</div>';m.scrollTop=0;
-if(cur>=1&&cur<=4&&!sv.seen[cur]){sv.seen[cur]=1;addXP(10)}
-if(s.go)s.go();$("pw").style.display=cur===7?"flex":"none";$("pbub").classList.remove("show");
-$("pbar").style.width=((cur+1)/SL.length100)+"%";
-$("back").disabled=cur===0;$("next").disabled=cur===SL.length-1;
-$("dots").innerHTML=SL.map((x,k)=>`<button class="${k===cur?"on":sv.seen[k]?"seen":""}" aria-label="Slide ${k+1}: ${x.t}" onclick="go(${k})"></button>`).join("");
-upd()}
+ const m=$("main");m.innerHTML='<div class="slide">'+s.h()+'</div>';m.scrollTop=0;
+ if(cur>=1&&cur<=4&&!sv.seen[cur]){sv.seen[cur]=1;addXP(10)}
+ if(s.go)s.go();$("pw").style.display=cur===7?"flex":"none";$("pbub").classList.remove("show");
+ $("pbar").style.width=((cur+1)/SL.length*100)+"%";
+ $("back").disabled=cur===0;$("next").disabled=cur===SL.length-1;
+ $("dots").innerHTML=SL.map((x,k)=>`<button class="${k===cur?"on":sv.seen[k]?"seen":""}" aria-label="Slide ${k+1}: ${x.t}" onclick="go(${k})"></button>`).join("");
+ upd()}
 $("back").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
 addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
-/* generic question UI: q=[text,[opts],correct,explain] /
+/* generic question UI: q=[text,[opts],correct,explain] */
 function ask(box,q,done){
-const o=shuf(q[1].map((t,i)=>({t,ok:i===q[2]}))),d=document.createElement("div");
-d.innerHTML=`<h3 style="font-size:20px;margin:8px 0">${q[0]}</h3>`;let fin=false;
-o.forEach(x=>{const b=document.createElement("button");b.className="ans";b.textContent=x.t;
-b.onclick=()=>{if(fin)return;fin=true;d.querySelectorAll(".ans").forEach(z=>z.disabled=true);
-o.forEach(y=>{if(y.ok)y.b.classList.add("c")});if(!x.ok)b.classList.add("w");
-const r=document.createElement("div");r.className="res";r.textContent=(x.ok?"Correct! ":"Not quite. ")+q[3];d.appendChild(r);
-const n=document.createElement("button");n.className="btn p";n.textContent="Continue";n.onclick=()=>done(x.ok);d.appendChild(n);n.focus()};
-x.b=b;d.appendChild(b)});
-box.innerHTML="";box._o=o;box.appendChild(d)}
+ const o=shuf(q[1].map((t,i)=>({t,ok:i===q[2]}))),d=document.createElement("div");
+ d.innerHTML=`<h3 style="font-size:20px;margin:8px 0">${q[0]}</h3>`;let fin=false;
+ o.forEach(x=>{const b=document.createElement("button");b.className="ans";b.textContent=x.t;
+  b.onclick=()=>{if(fin)return;fin=true;d.querySelectorAll(".ans").forEach(z=>z.disabled=true);
+   o.forEach(y=>{if(y.ok)y.b.classList.add("c")});if(!x.ok)b.classList.add("w");
+   const r=document.createElement("div");r.className="res";r.textContent=(x.ok?"Correct! ":"Not quite. ")+q[3];d.appendChild(r);
+   const n=document.createElement("button");n.className="btn p";n.textContent="Continue";n.onclick=()=>done(x.ok);d.appendChild(n);n.focus()};
+  x.b=b;d.appendChild(b)});
+ box.innerHTML="";box._o=o;box.appendChild(d)}
 const QUIZ=[
 ["What does AI mainly do to produce answers?",["Looks up a secret answer key","Finds patterns in data it learned from","Thinks and feels like a person","Asks a human every time"],1,"AI finds patterns in data."],
 ["AI gives you a statistic for your report. Best next step?",["Copy it in","Verify it in a trusted source","Ask the AI to promise it’s right","Round it up"],1,"AI can state wrong facts with total confidence."],
@@ -146,11 +146,11 @@ const QUIZ=[
 let qs={i:0,s:0};
 function startQuiz(){qs={i:0,s:0};stepQuiz()}
 function stepQuiz(){const b=$("qz");
-if(qs.i>=QUIZ.length){const ok=qs.s>=3;b.innerHTML=`<div class="res"><b>${qs.s} of ${QUIZ.length} correct.</b> ${ok?"Knowledge check passed!"+(sv.quiz?"":" +100 XP and a badge."):"You need 3 to pass. Review the lessons and try again."}</div><button class="btn" id="rq">Retake</button>`;
-$("rq").onclick=startQuiz;if(ok&&!sv.quiz){sv.quiz=true;badge("quiz");addXP(100)}return}
-b.innerHTML=`<div class="eyebrow">Question ${qs.i+1} of ${QUIZ.length}</div><div id="qb"></div>`;
-ask($("qb"),QUIZ[qs.i],ok=>{if(ok)qs.s++;qs.i++;stepQuiz()})}
-/* ---------- GAME ---------- /
+ if(qs.i>=QUIZ.length){const ok=qs.s>=3;b.innerHTML=`<div class="res"><b>${qs.s} of ${QUIZ.length} correct.</b> ${ok?"Knowledge check passed!"+(sv.quiz?"":" +100 XP and a badge."):"You need 3 to pass. Review the lessons and try again."}</div><button class="btn" id="rq">Retake</button>`;
+  $("rq").onclick=startQuiz;if(ok&&!sv.quiz){sv.quiz=true;badge("quiz");addXP(100)}return}
+ b.innerHTML=`<div class="eyebrow">Question ${qs.i+1} of ${QUIZ.length}</div><div id="qb"></div>`;
+ ask($("qb"),QUIZ[qs.i],ok=>{if(ok)qs.s++;qs.i++;stepQuiz()})}
+/* ---------- GAME ---------- */
 const GR=[{g:9,gm:1,xm:1},{g:10,gm:1.5,xm:1.25},{g:11,gm:2,xm:1.5},{g:12,gm:3,xm:2}];
 const GQ=[[
 ["You used AI for homework and your teacher asks. What’s honest?",["Say you did it alone","Tell them how you used it","Delete the chat","Blame a friend"],1,"Say when and how you used AI."],
@@ -170,10 +170,10 @@ const GQ=[[
 ["Best habit against AI making things up in research?",["Use one chatbot","Cross-check key claims in two independent reliable sources","Ask how confident it is","Ask for longer answers"],1,"Independent sources catch inventions."],
 ["An AI tutor shows a solution. How do you learn from it?",["Copy it","Cover it, redo the steps, then compare","Memorize it","Skip it"],1,"Practice recall."]]];
 const UP=[["Cabin Boy Digger","🧒",50,1,0],["Parrot Scout","🦜",250,5,0],["Deckhand Crew","🏴‍☠️",1000,20,1],["Cannon Crew","💣",4000,70,2],["Treasure Galleon","⛵",15000,250,3],["Kraken Tamer","🐙",60000,900,4]];
-const cost=(i)=>Math.ceil(UP[i][2]Math.pow(1.15,sv.owned[i]||0));
-const shCost=()=>Math.ceil(40Math.pow(2.5,sv.shovel));
-const power=()=>1+sv.shovel2;
-const cps=()=>UP.reduce((a,u,i)=>a+u[3](sv.owned[i]||0),0);
+const cost=(i)=>Math.ceil(UP[i][2]*Math.pow(1.15,sv.owned[i]||0));
+const shCost=()=>Math.ceil(40*Math.pow(2.5,sv.shovel));
+const power=()=>1+sv.shovel*2;
+const cps=()=>UP.reduce((a,u,i)=>a+u[3]*(sv.owned[i]||0),0);
 const fn=n=>Math.floor(n).toLocaleString("en-US");
 let locked=false;
 const DECO=[["silver",100,"Silver Chest",200,"skin","silver"],["sunset",200,"Sunset Sea",300,"bg","sunset"],["gold",300,"Golden Chest",1500,"skin","gold"],["storm",450,"Stormy Sea",3000,"bg","storm"],["royal",600,"Royal Chest",8000,"skin","royal"],["night",800,"Midnight Sea",12000,"bg","night"]];
@@ -181,60 +181,60 @@ const SK={"":["#7a4a2a","#9a5f33","#e9b949"],silver:["#6b7a85","#9fb1bd","#e8eef
 function chestSvg(){const c=SK[sv.skin]||SK[""];return `<svg viewBox="0 0 120 100"><rect x="10" y="45" width="100" height="45" rx="6" fill="${c[0]}" stroke="#1a1008" stroke-width="3"/><path d="M10 45Q60-15 110 45Z" fill="${c[1]}" stroke="#1a1008" stroke-width="3"/><rect x="10" y="55" width="100" height="8" fill="${c[2]}"/><rect x="52" y="48" width="16" height="24" rx="3" fill="#ffc94a" stroke="#1a1008" stroke-width="2"/><circle cx="35" cy="38" r="6" fill="#ffc94a"/><circle cx="60" cy="30" r="6" fill="#ffe27a"/><circle cx="85" cy="38" r="6" fill="#ffc94a"/></svg>`}
 const QUIPS=["Arr, I’d tell ye a joke about the sea, but it’d go right over yer head!","I buried me treasure so well, even I can’t find it. Mostly because I forgot where I parked the ship.","A pirate’s favorite grade? Arrrr-plus!","Never trust a chatbot’s map. Check where the X really is!","A good pirate checks his sources. A great pirate checks them twice!","Me parrot says I’m the best captain. He’s paid in crackers, so he would.","Why was the ship so calm? Excellent anchor management.","Fifteen men on a dead man’s chest? Ye’d better call a bigger chest!"],QN=["Captain Barnacle Bill","Peg-Leg Pete","Salty Sue","Admiral Crumbcake","Mad Mabel"];
 let qt,st;
-function quip(){const q=$("quip"),p=a=>a[Math.floor(Math.random()a.length)];q.textContent="“"+p(QUIPS)+"” — "+p(QN);q.classList.add("show");clearTimeout(qt);qt=setTimeout(()=>q.classList.remove("show"),4500)}
+function quip(){const q=$("quip"),p=a=>a[Math.floor(Math.random()*a.length)];q.textContent="“"+p(QUIPS)+"” — "+p(QN);q.classList.add("show");clearTimeout(qt);qt=setTimeout(()=>q.classList.remove("show"),4500)}
 function milestone(){DECO.forEach(d=>{if(sv.clicks===d[1])toast("🔓 Unlocked: "+d[2]+"!")})}
 function say(t){const b=$("pbub");b.textContent=t;b.classList.add("show");clearTimeout(st);st=setTimeout(()=>b.classList.remove("show"),5000)}
 let used=[],curQ=null;
-function pickQ(){const gi=GR.findIndex(x=>x.g===sv.grade),t=Math.min(3,gi+Math.floor(sv.right/4)),all=GQ[t];let p=all.filter(z=>!used.includes(z));if(!p.length){used=[];p=all}const q=p[Math.floor(Math.random()p.length)];used.push(q);return{q,t}}
+function pickQ(){const gi=GR.findIndex(x=>x.g===sv.grade),t=Math.min(3,gi+Math.floor(sv.right/4)),all=GQ[t];let p=all.filter(z=>!used.includes(z));if(!p.length){used=[];p=all}const q=p[Math.floor(Math.random()*p.length)];used.push(q);return{q,t}}
 function gate(){
-const gr=GR.find(x=>x.g===sv.grade);locked=true;
-const d=document.createElement("div");d.className="q";const b=document.createElement("div");d.appendChild(b);$("sea").appendChild(d);
-const step=wrong=>{const{q,t}=pickQ();
-b.innerHTML=`<div class="eyebrow">Captain’s challenge · ${["Easy","Medium","Hard","Expert"][t]}</div>${wrong?'<div class="res">Wrong! The chest stays locked until you get one right.</div>':""}<div id="qq"></div>`;
-const qq=$("qq");
-ask(qq,q,ok=>{if(ok){sv.right++;sv.crackers++;const bonus=Math.round(100gr.gm(1+rk()));sv.coins+=bonus;sv.total+=bonus;addXP(Math.round(20gr.xm(1+t.25)));toast("+"+fn(bonus)+" doubloons, +1 cracker 🍪");d.remove();locked=false;curQ=null;if(Math.random()<.6)quip();refresh()}else step(true)});
-curQ=qq};
-step(false)}
+ const gr=GR.find(x=>x.g===sv.grade);locked=true;
+ const d=document.createElement("div");d.className="q";const b=document.createElement("div");d.appendChild(b);$("sea").appendChild(d);
+ const step=wrong=>{const{q,t}=pickQ();
+  b.innerHTML=`<div class="eyebrow">Captain’s challenge · ${["Easy","Medium","Hard","Expert"][t]}</div>${wrong?'<div class="res">Wrong! The chest stays locked until you get one right.</div>':""}<div id="qq"></div>`;
+  const qq=$("qq");
+  ask(qq,q,ok=>{if(ok){sv.right++;sv.crackers++;const bonus=Math.round(100*gr.gm*(1+rk()));sv.coins+=bonus;sv.total+=bonus;addXP(Math.round(20*gr.xm*(1+t*.25)));toast("+"+fn(bonus)+" doubloons, +1 cracker 🍪");d.remove();locked=false;curQ=null;if(Math.random()<.6)quip();refresh()}else step(true)});
+  curQ=qq};
+ step(false)}
 $("parrot").onclick=()=>{const pz=$("parrot");
-if(!curQ||!curQ._o||curQ.querySelector(".res")){say("Squawk! Ask me during a captain’s challenge!");return}
-if(curQ._hint){say("I’m stuffed! One cracker per question.");return}
-if(sv.crackers<1){say("No crackers! Right answers earn them.");return}
-sv.crackers--;curQ._hint=1;upd();pz.classList.remove("eat");void pz.offsetWidth;pz.classList.add("eat");
-setTimeout(()=>{pz.classList.remove("eat");const w=shuf(curQ._o.filter(o=>!o.ok&&!o.b.disabled)).slice(0,2);w.forEach(o=>{o.b.disabled=true;o.b.style.opacity=.4;o.b.style.textDecoration="line-through"});say("crunch It’s NOT “"+w.map(o=>o.t).join("” or “")+"”!")},1000)};
+ if(!curQ||!curQ._o||curQ.querySelector(".res")){say("Squawk! Ask me during a captain’s challenge!");return}
+ if(curQ._hint){say("I’m stuffed! One cracker per question.");return}
+ if(sv.crackers<1){say("No crackers! Right answers earn them.");return}
+ sv.crackers--;curQ._hint=1;upd();pz.classList.remove("eat");void pz.offsetWidth;pz.classList.add("eat");
+ setTimeout(()=>{pz.classList.remove("eat");const w=shuf(curQ._o.filter(o=>!o.ok&&!o.b.disabled)).slice(0,2);w.forEach(o=>{o.b.disabled=true;o.b.style.opacity=.4;o.b.style.textDecoration="line-through"});say("*crunch* It’s NOT “"+w.map(o=>o.t).join("” or “")+"”!")},1000)};
 function buildGame(){
-const g=$("gm");
-if(!sv.grade){g.innerHTML=`<p class="lead">Click the treasure chest to dig up doubloons. Every 30 clicks the chest locks until you answer a question. Choose your grade level:</p>`+GR.map(x=>`<button class="ans" data-g="${x.g}">Grade ${x.g} · treasure ×${x.gm}, XP ×${x.xm}</button>`).join("");
-g.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{sv.grade=+b.dataset.g;upd();buildGame()});return}
-g.innerHTML=`<div class="game"><div class="sea ${sv.bg}" id="sea"><div class="bank" id="bank"></div><div class="sub" id="rate"></div><button id="chest" aria-label="Dig for treasure">${chestSvg()}</button><div class="gate" id="gate"></div><div class="sub" style="margin-top:6px">Grade ${sv.grade} · <button class="btn" style="min-height:30px;padding:2px 8px" id="chg">Change</button></div></div><div class="card"><h3>Ship’s shop</h3><div id="shop"></div></div></div>`;
-$("chg").onclick=()=>{sv.grade=0;upd();buildGame()};
-$("chest").onclick=e=>{if(locked)return;const p=power()(1+rk()0.25);sv.coins+=p;sv.total+=p;sv.clicks++;milestone();if(sv.clicks%25===0)quip();
-const f=document.createElement("span");f.className="fl";f.textContent="+"+fn(p);f.style.left=(e.offsetX||100)+"px";f.style.top=(e.offsetY||100)+"px";$("sea").appendChild(f);setTimeout(()=>f.remove(),900);
-if(sv.clicks%30===0)gate();refresh()};
-refresh()}
+ const g=$("gm");
+ if(!sv.grade){g.innerHTML=`<p class="lead">Click the treasure chest to dig up doubloons. Every 30 clicks the chest locks until you answer a question. Choose your grade level:</p>`+GR.map(x=>`<button class="ans" data-g="${x.g}">Grade ${x.g} · treasure ×${x.gm}, XP ×${x.xm}</button>`).join("");
+  g.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{sv.grade=+b.dataset.g;upd();buildGame()});return}
+ g.innerHTML=`<div class="game"><div class="sea ${sv.bg}" id="sea"><div class="bank" id="bank"></div><div class="sub" id="rate"></div><button id="chest" aria-label="Dig for treasure">${chestSvg()}</button><div class="gate" id="gate"></div><div class="sub" style="margin-top:6px">Grade ${sv.grade} · <button class="btn" style="min-height:30px;padding:2px 8px" id="chg">Change</button></div></div><div class="card"><h3>Ship’s shop</h3><div id="shop"></div></div></div>`;
+ $("chg").onclick=()=>{sv.grade=0;upd();buildGame()};
+ $("chest").onclick=e=>{if(locked)return;const p=power()*(1+rk()*0.25);sv.coins+=p;sv.total+=p;sv.clicks++;milestone();if(sv.clicks%25===0)quip();
+  const f=document.createElement("span");f.className="fl";f.textContent="+"+fn(p);f.style.left=(e.offsetX||100)+"px";f.style.top=(e.offsetY||100)+"px";$("sea").appendChild(f);setTimeout(()=>f.remove(),900);
+  if(sv.clicks%30===0)gate();refresh()};
+ refresh()}
 function gateOld(){
-const gr=GR.find(x=>x.g===sv.grade),pool=GQ[GR.indexOf(gr)],q=pool[Math.floor(Math.random()pool.length)];
-locked=true;const d=document.createElement("div");d.className="q";d.innerHTML=`<div class="eyebrow">Captain’s challenge · Grade ${gr.g}</div>`;
-const b=document.createElement("div");d.appendChild(b);$("sea").appendChild(d);
-ask(b,q,ok=>{if(ok){const bonus=Math.round(100gr.gm(1+rk()));sv.coins+=bonus;sv.total+=bonus;addXP(Math.round(20gr.xm));toast("+"+fn(bonus)+" bonus doubloons!")}d.remove();locked=false;refresh()})}
+ const gr=GR.find(x=>x.g===sv.grade),pool=GQ[GR.indexOf(gr)],q=pool[Math.floor(Math.random()*pool.length)];
+ locked=true;const d=document.createElement("div");d.className="q";d.innerHTML=`<div class="eyebrow">Captain’s challenge · Grade ${gr.g}</div>`;
+ const b=document.createElement("div");d.appendChild(b);$("sea").appendChild(d);
+ ask(b,q,ok=>{if(ok){const bonus=Math.round(100*gr.gm*(1+rk()));sv.coins+=bonus;sv.total+=bonus;addXP(Math.round(20*gr.xm));toast("+"+fn(bonus)+" bonus doubloons!")}d.remove();locked=false;refresh()})}
 function refresh(){
-if(!$("bank"))return;
-$("bank").textContent="🪙 "+fn(sv.coins);
-$("rate").textContent=fn(power()(1+rk()0.25))+" per click · "+fn(cps())+" per second";
-$("gate").textContent=(30-sv.clicks%30)+" digs until the next captain’s challenge";
-const s=$("shop");let h=`<div class="shop"><span>⛏️ Golden Shovel (Lv ${sv.shovel})<small>+2 per click</small></span><button class="btn" data-s="1" ${sv.coins<shCost()?"disabled":""}>🪙 ${fn(shCost())}</button></div>`;
-UP.forEach((u,i)=>{const lk=rk()<u[4];h+=`<div class="shop"><span>${u[1]} ${u[0]} ×${sv.owned[i]||0}<small>${lk?"Needs title: "+RANKS[u[4]][1]:"+"+u[3]+" per second"}</small></span><button class="btn" data-u="${i}" ${lk||sv.coins<cost(i)?"disabled":""}>🪙 ${fn(cost(i))}</button></div>`});
-h+=`<h3 style="margin:14px 0 4px;font-size:16px">🎨 Decorations · unlock by digging</h3>`;
-DECO.forEach((d,i)=>{const lk=sv.clicks<d[1],own=sv.deco[d[0]],on=sv[d[4]]===d[5];h+=`<div class="shop"><span>${d[2]}<small>${lk?"🔒 Unlocks at "+d[1]+" digs ("+sv.clicks+"/"+d[1]+")":(d[4]=="skin"?"Chest skin":"Sea background")+(on?" · equipped":"")}</small></span><button class="btn" data-d="${i}" ${!own&&(lk||sv.coins<d[3])?"disabled":""}>${own?(on?"Remove":"Equip"):"🪙 "+fn(d[3])}</button></div>`});
-s.innerHTML=h;
-s.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const d=DECO[+b.dataset.d];if(!sv.deco[d[0]]){if(sv.clicks<d[1]||sv.coins<d[3])return;sv.coins-=d[3];sv.deco[d[0]]=1;sv[d[4]]=d[5]}else sv[d[4]]=sv[d[4]]===d[5]?"":d[5];upd();buildGame()});
-s.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{if(sv.coins>=shCost()){sv.coins-=shCost();sv.shovel++;upd();refresh()}});
-s.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const i=+b.dataset.u;if(sv.coins>=cost(i)){sv.coins-=cost(i);sv.owned[i]=(sv.owned[i]||0)+1;upd();refresh()}})}
+ if(!$("bank"))return;
+ $("bank").textContent="🪙 "+fn(sv.coins);
+ $("rate").textContent=fn(power()*(1+rk()*0.25))+" per click · "+fn(cps())+" per second";
+ $("gate").textContent=(30-sv.clicks%30)+" digs until the next captain’s challenge";
+ const s=$("shop");let h=`<div class="shop"><span>⛏️ Golden Shovel (Lv ${sv.shovel})<small>+2 per click</small></span><button class="btn" data-s="1" ${sv.coins<shCost()?"disabled":""}>🪙 ${fn(shCost())}</button></div>`;
+ UP.forEach((u,i)=>{const lk=rk()<u[4];h+=`<div class="shop"><span>${u[1]} ${u[0]} ×${sv.owned[i]||0}<small>${lk?"Needs title: "+RANKS[u[4]][1]:"+"+u[3]+" per second"}</small></span><button class="btn" data-u="${i}" ${lk||sv.coins<cost(i)?"disabled":""}>🪙 ${fn(cost(i))}</button></div>`});
+ h+=`<h3 style="margin:14px 0 4px;font-size:16px">🎨 Decorations · unlock by digging</h3>`;
+ DECO.forEach((d,i)=>{const lk=sv.clicks<d[1],own=sv.deco[d[0]],on=sv[d[4]]===d[5];h+=`<div class="shop"><span>${d[2]}<small>${lk?"🔒 Unlocks at "+d[1]+" digs ("+sv.clicks+"/"+d[1]+")":(d[4]=="skin"?"Chest skin":"Sea background")+(on?" · equipped":"")}</small></span><button class="btn" data-d="${i}" ${!own&&(lk||sv.coins<d[3])?"disabled":""}>${own?(on?"Remove":"Equip"):"🪙 "+fn(d[3])}</button></div>`});
+ s.innerHTML=h;
+ s.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const d=DECO[+b.dataset.d];if(!sv.deco[d[0]]){if(sv.clicks<d[1]||sv.coins<d[3])return;sv.coins-=d[3];sv.deco[d[0]]=1;sv[d[4]]=d[5]}else sv[d[4]]=sv[d[4]]===d[5]?"":d[5];upd();buildGame()});
+ s.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{if(sv.coins>=shCost()){sv.coins-=shCost();sv.shovel++;upd();refresh()}});
+ s.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const i=+b.dataset.u;if(sv.coins>=cost(i)){sv.coins-=cost(i);sv.owned[i]=(sv.owned[i]||0)+1;upd();refresh()}})}
 let lt=Date.now();
 setInterval(()=>{const n=Date.now(),dt=(n-lt)/1000;lt=n;const c=cps();
-if(c&&!locked){sv.coins+=cdt;sv.total+=cdt}
-if(cur===7&&$("bank")){const s=$("shop");if(!s.contains(document.activeElement)){$("bank").textContent="🪙 "+fn(sv.coins)}
-s.querySelectorAll("[data-s]").forEach(b=>b.disabled=sv.coins<shCost());s.querySelectorAll("[data-d]").forEach(b=>{const d=DECO[+b.dataset.d];b.disabled=!sv.deco[d[0]]&&(sv.clicks<d[1]||sv.coins<d[3])});
-s.querySelectorAll("[data-u]").forEach(b=>{const i=+b.dataset.u;b.disabled=rk()<UP[i][4]||sv.coins<cost(i)})}},250);
+ if(c&&!locked){sv.coins+=c*dt;sv.total+=c*dt}
+ if(cur===7&&$("bank")){const s=$("shop");if(!s.contains(document.activeElement)){$("bank").textContent="🪙 "+fn(sv.coins)}
+  s.querySelectorAll("[data-s]").forEach(b=>b.disabled=sv.coins<shCost());s.querySelectorAll("[data-d]").forEach(b=>{const d=DECO[+b.dataset.d];b.disabled=!sv.deco[d[0]]&&(sv.clicks<d[1]||sv.coins<d[3])});
+  s.querySelectorAll("[data-u]").forEach(b=>{const i=+b.dataset.u;b.disabled=rk()<UP[i][4]||sv.coins<cost(i)})}},250);
 setInterval(upd,5000);
 go(0);
 </script>
