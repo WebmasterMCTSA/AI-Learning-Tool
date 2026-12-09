@@ -111,13 +111,46 @@ h2{font-size:clamp(42px,8vw,80px)}
 .ans.w{animation:wrong .4s}
 @keyframes wrong{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
+#fx .sc{position:absolute;inset:0;--S:clamp(170px,27vw,310px)}
+#fx .dim{position:absolute;inset:0;background:linear-gradient(rgba(8,24,38,.55),rgba(8,24,38,.8));opacity:0}
+#fx .dim.bad{background:linear-gradient(rgba(70,8,8,.65),rgba(8,24,38,.85))}
+#fx .isl{position:absolute;left:92%;bottom:calc(38vh - 22px);font-size:clamp(80px,15vw,170px);line-height:1;transform:translateX(-50%)}
+#fx .shipw{position:absolute;bottom:calc(38vh - 12px - var(--S)*.12);width:var(--S);height:calc(var(--S)*.95);transform:translateX(-50%)}
+#fx .shipsvg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 6px rgba(0,0,0,.45))}
+#fx .bt{transform-box:fill-box;transform-origin:center;transform:scale(0)}
+#fx .sail{transform-box:fill-box;transform-origin:0% 50%}
+#fx .flag{transform-box:fill-box;transform-origin:0% 50%}
+#fx .water{position:absolute;left:0;right:0;bottom:0;height:38vh;background:linear-gradient(rgba(31,150,156,.82),rgba(8,50,70,.97))}
+#fx .water::before{content:"";position:absolute;left:0;right:0;top:-16px;height:32px;background:radial-gradient(circle at 24px 32px,rgba(31,150,156,.82) 22px,transparent 23px) 0 0/48px 32px repeat-x;animation:wv 1.6s linear infinite}
+@keyframes wv{to{background-position:48px 0}}
+#fx .vl{position:absolute;left:0;right:0;bottom:9vh;text-align:center;font:900 clamp(20px,3.6vw,38px) Palatino,Georgia,serif;color:#fff;text-shadow:0 3px 0 #0a2230;letter-spacing:.05em}
+#fx .vl i{display:inline-block;width:.7em;height:.7em;border-radius:50%;border:3px solid #ffc94a;margin:0 .18em;vertical-align:middle}
+#fx .vl i.on{background:#ffc94a;box-shadow:0 0 12px #ffc94a}
+#fx .wd{position:absolute;left:0;height:5px;border-radius:5px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent)}
+#fx .wi{position:absolute;left:0;font-size:clamp(34px,6vw,64px)}
+#fx .foam{position:absolute;width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.85)}
+#fx .fin{position:absolute;bottom:calc(38vh - 8px);left:0;width:clamp(70px,12vw,130px);filter:drop-shadow(0 4px 3px rgba(0,0,0,.4))}
+#fx .fin svg{display:block;width:100%}
+#fx .rip{position:absolute;top:calc(62vh - 6px);width:60px;height:14px;border:3px solid rgba(255,255,255,.8);border-radius:50%}
+#fx .shark{position:absolute}
+#fx .jaw{transform-box:fill-box;transform-origin:0% 35%;transform:rotate(38deg)}
 #fx .flash{position:absolute;inset:0;background:radial-gradient(transparent 30%,rgba(229,84,63,.75));opacity:0}
-#fx .water{position:absolute;left:0;right:0;bottom:0;height:42vh;background:linear-gradient(transparent,rgba(15,74,90,.85));opacity:0}
-#fx .ship{position:absolute;left:50%;bottom:9vh;font-size:clamp(110px,20vw,190px);line-height:1;transform:translateX(-50%);filter:drop-shadow(0 8px 6px rgba(0,0,0,.5))}
-#fx .shark{position:absolute;bottom:11vh;left:0;width:clamp(200px,32vw,340px)}
-#fx .big{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);font:900 clamp(44px,11vw,120px) Palatino,Georgia,serif;color:#fff;text-shadow:0 5px 0 #a8281b,0 0 28px #e5543f;text-align:center;white-space:nowrap}
-#fx .sub2{position:absolute;left:50%;top:44%;transform:translateX(-50%);font:700 clamp(20px,3.6vw,34px) Palatino,Georgia,serif;color:#f3e7c9;text-shadow:0 2px 0 #1a1008;text-align:center;width:90vw}
+#fx .big{position:absolute;left:50%;top:16%;transform:translate(-50%,-50%);font:900 clamp(36px,9vw,110px) Palatino,Georgia,serif;color:#fff;text-shadow:0 5px 0 #a8281b,0 0 28px #e5543f;text-align:center;white-space:nowrap}
+#fx .sub2{position:absolute;left:50%;top:27%;transform:translateX(-50%);font:700 clamp(22px,3.8vw,38px) Palatino,Georgia,serif;color:#f3e7c9;text-shadow:0 2px 0 #1a1008;text-align:center;width:90vw}
 #fx .bit{position:absolute;font-size:clamp(28px,5vw,44px)}
+.q{position:fixed;inset:0;z-index:7;display:flex;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));background:radial-gradient(circle at 50% 30%,var(--card),var(--bg) 75%);text-align:center}
+.q>div{margin:auto;width:100%;max-width:860px}
+.qh{font-size:clamp(30px,5vw,52px)}
+.ans{max-width:820px;margin:12px auto;font-size:clamp(22px,3vw,32px)}
+.ans[data-k]{display:flex;align-items:center;justify-content:center;gap:.6em}
+.ans[data-k]::before{content:attr(data-k);flex:none;display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;color:#fff;font-weight:900;font-size:.85em;background:#e5543f}
+.ans[data-k=B]::before{background:#2a8fbd}.ans[data-k=C]::before{background:#3fa66b}.ans[data-k=D]::before{background:#b5802a}
+.ans.c{background:rgba(111,209,160,.28)}.ans.w{background:rgba(255,107,94,.28)}
+.res{font-size:clamp(20px,2.6vw,28px);max-width:820px;margin:14px auto}
+.voy{position:relative;height:72px;max-width:760px;margin:0 auto 18px;border:3px solid var(--gold);border-radius:16px;overflow:hidden;background:linear-gradient(#7fd0e8 45%,#1f969c 46%,#0f4a5a)}
+.voy .vship{position:absolute;bottom:4px;font-size:44px;line-height:1;transform:translateX(-50%);transition:left 1.4s cubic-bezier(.5,0,.2,1)}
+.voy .visl{position:absolute;right:8px;bottom:4px;font-size:44px;line-height:1}
+.voy .vtxt{position:absolute;left:50%;top:3px;transform:translateX(-50%);white-space:nowrap;font:800 17px ui-monospace,Menlo,monospace;color:#fff;text-shadow:0 1px 0 #0a2230}
 body.shake{animation:quake .5s}
 @keyframes quake{20%{transform:translate(-12px,6px)}40%{transform:translate(12px,-8px)}60%{transform:translate(-8px,-4px)}80%{transform:translate(8px,6px)}}
 </style>
@@ -133,7 +166,7 @@ body.shake{animation:quake .5s}
 <script>
 const $=id=>document.getElementById(id);
 const KEY="pearlSlides2";
-let sv={xp:0,coins:0,total:0,clicks:0,owned:{},shovel:0,seen:{},badges:{},quiz:false,grade:0,crackers:2,right:0,deco:{},skin:"",bg:""};
+let sv={xp:0,coins:0,total:0,clicks:0,owned:{},shovel:0,seen:{},badges:{},quiz:false,grade:0,crackers:2,right:0,deco:{},skin:"",bg:"",voyage:0,streak:0,trips:0};
 try{Object.assign(sv,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(sv))}catch(e){}};
 const RANKS=[[0,"Cabin Boy"],[150,"Deckhand"],[400,"Buccaneer"],[800,"First Mate"],[1300,"Captain"],[2000,"Pirate Legend"]];
@@ -173,11 +206,16 @@ function go(i){cur=Math.max(0,Math.min(SL.length-1,i));const s=SL[cur];
 $("back").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
 addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const VN=8;
+const voyTxt=()=>"Voyage "+Math.min(sv.voyage||0,VN)+" / "+VN+((sv.streak||0)>1?" · 🔥 "+sv.streak+" in a row":"");
+const voyPos=()=>(4+82*Math.min(sv.voyage||0,VN)/VN)+"%";
+const voyageHtml=()=>`<div class="voy"><span class="vship" style="left:${voyPos()}">⛵</span><span class="visl">🏝️</span><div class="vtxt">${voyTxt()}</div></div>`;
+function refreshVoy(){document.querySelectorAll(".voy").forEach(v=>{v.querySelector(".vship").style.left=voyPos();v.querySelector(".vtxt").textContent=voyTxt()})}
 /* generic question UI: q=[text,[opts],correct,explain] */
 function ask(box,q,done){
  const o=shuf(q[1].map((t,i)=>({t,ok:i===q[2]}))),d=document.createElement("div");
- d.innerHTML=`<h3 class="qh">${q[0]}</h3>`;let fin=false;
- o.forEach(x=>{const b=document.createElement("button");b.className="ans";b.textContent=x.t;
+ d.innerHTML=voyageHtml()+`<h3 class="qh">${q[0]}</h3>`;let fin=false;
+ o.forEach((x,ix)=>{const b=document.createElement("button");b.className="ans";b.dataset.k="ABCD"[ix];b.textContent=x.t;
   b.onclick=()=>{if(fin)return;fin=true;d.querySelectorAll(".ans").forEach(z=>z.disabled=true);
    o.forEach(y=>{if(y.ok)y.b.classList.add("c")});if(!x.ok){b.classList.add("w");window.pearlShark&&pearlShark()}else{window.pearlCheer&&pearlCheer()}
    const r=document.createElement("div");r.className="res";r.textContent=(x.ok?"Correct! ":"Not quite. ")+q[3];d.appendChild(r);
@@ -287,72 +325,85 @@ go(0);
 </script>
 <script>
 (function(){
-  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const fx=document.createElement('div');fx.id='fx';fx.setAttribute('aria-hidden','true');
-  document.body.appendChild(fx);
-  const SHARK=`<svg class="shark" viewBox="-10 0 240 100" xmlns="http://www.w3.org/2000/svg">
-    <path d="M10 55 L-8 28 L28 52 L-8 84Z" fill="#587684"/>
-    <path d="M10 55Q60 18 130 32Q184 42 218 58Q184 82 130 79Q60 86 10 55Z" fill="#6f8c9b"/>
-    <path d="M30 62Q100 84 215 60Q184 82 130 79Q60 86 30 62Z" fill="#e8eef0"/>
-    <path d="M92 34L118 2L138 34Z" fill="#587684"/>
-    <circle cx="165" cy="48" r="6" fill="#fff"/><circle cx="167" cy="48" r="3" fill="#111"/>
-    <path d="M150 62Q185 70 214 60" stroke="#3b0d0d" stroke-width="4" fill="none"/>
-    <path d="M156 63l5 9 5-8 5 9 5-8 5 8 5-8 5 7 5-7" fill="#fff" stroke="#999" stroke-width=".8"/>
-  </svg>`;
-  let busy=0;
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,N=VN;
+  const fx=document.createElement('div');fx.id='fx';fx.setAttribute('aria-hidden','true');document.body.appendChild(fx);
+  let timers=[],ivs=[];
+  const after=(f,ms)=>{timers.push(setTimeout(f,ms))};
+  const every=(f,ms,len)=>{ivs.push(setInterval(f,ms));after(()=>ivs.forEach(clearInterval),len)};
+  const mk=(c,h)=>{const e=document.createElement('div');e.className=c;if(h!=null)e.innerHTML=h;return e};
+  const xPct=k=>12+66*k/N;
+  const dots=k=>'⚓ VOYAGE '+Array.from({length:N},(_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')+' 🏝️';
+  function reset(){timers.forEach(clearTimeout);ivs.forEach(clearInterval);timers=[];ivs=[];try{fx.getAnimations({subtree:true}).forEach(a=>a.cancel())}catch(e){}fx.innerHTML='';document.body.classList.remove('shake')}
+  const finish=ms=>after(()=>{fx.animate([{opacity:1},{opacity:0}],{duration:450,fill:'forwards'}).onfinish=reset},ms);
+  const SHIP=`<svg class="shipsvg" viewBox="0 0 200 190"><defs><mask id="hm" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="190"><rect width="200" height="190" fill="#fff"/><g fill="#000"><circle class="bt" cx="66" cy="164" r="20"/><circle class="bt" cx="94" cy="166" r="24"/><circle class="bt" cx="122" cy="164" r="22"/><circle class="bt" cx="146" cy="158" r="16"/></g></mask></defs><g mask="url(#hm)"><path d="M14 118H186Q176 162 140 168H60Q24 162 14 118Z" fill="#8a5a2b" stroke="#2a1608" stroke-width="4"/><path d="M20 132H180" stroke="#e9b949" stroke-width="5"/><circle cx="56" cy="148" r="6" fill="#2a1608"/><circle cx="100" cy="148" r="6" fill="#2a1608"/><circle cx="144" cy="148" r="6" fill="#2a1608"/></g><rect x="96" y="14" width="8" height="106" fill="#5a3a1a"/><g class="sail"><path d="M104 24Q178 54 166 112H104Z" fill="#f6ecd2" stroke="#2a1608" stroke-width="3"/><text x="132" y="86" font-size="30" text-anchor="middle">☠️</text></g><path class="flag" d="M104 12L144 22L104 32Z" fill="#e5543f"/></svg>`;
+  const SHARK=`<svg viewBox="0 -10 280 140" style="display:block;width:100%;overflow:visible;filter:drop-shadow(0 6px 6px rgba(0,0,0,.5))"><path d="M36 66L6 26L58 60L6 104Z" fill="#587684"/><path d="M30 66Q80 98 150 92L150 68Z" fill="#e8eef0"/><path d="M150 68L250 61L226 76L150 82Z" fill="#7a1020"/><path d="M30 66Q70 24 140 34Q200 42 250 60L244 62L150 68Q80 78 30 66Z" fill="#6f8c9b"/><path d="M160 67L166 77L172 67L178 77L184 67L190 77L196 67L202 76L208 66L214 75L220 65L226 74L232 64L238 71L244 62Z" fill="#fff" stroke="#9aa" stroke-width=".8"/><path d="M96 36L126 -8L146 38Z" fill="#587684"/><path d="M112 84L90 116L142 88Z" fill="#587684"/><circle cx="206" cy="47" r="6.5" fill="#fff"/><circle cx="208" cy="47" r="3.2" fill="#111"/><path d="M196 38L216 45" stroke="#1a2a33" stroke-width="3.5" stroke-linecap="round"/><g class="jaw"><path d="M150 68L244 62Q214 96 150 90Z" fill="#e8eef0" stroke="#9aa"/><path d="M162 67L168 58L174 66L180 57L186 65L192 56L198 64L204 56L210 63L216 56L222 62L228 57L234 61" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g></svg>`;
+  const FIN=`<svg viewBox="0 0 120 90"><path d="M2 88Q46 70 56 2Q76 56 118 88Z" fill="#587684" stroke="#33505e" stroke-width="3"/></svg>`;
   function shout(big,sub,ms){
-    const b=document.createElement('div');b.className='big';b.textContent=big;
-    const s=document.createElement('div');s.className='sub2';s.textContent=sub;
-    fx.append(b,s);
-    if(!reduce)b.animate([{transform:'translate(-50%,-50%) scale(.2) rotate(-8deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1.15) rotate(3deg)',opacity:1,offset:.25},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.8},{transform:'translate(-50%,-50%) scale(1)',opacity:0}],{duration:ms,easing:'ease-out'});
-    setTimeout(()=>{b.remove();s.remove()},ms);
-  }
+    const b=mk('big');b.textContent=big;const s=mk('sub2');s.textContent=sub;fx.append(b,s);
+    if(!reduce){b.animate([{transform:'translate(-50%,-50%) scale(.2) rotate(-8deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1.15) rotate(3deg)',opacity:1,offset:.25},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.8},{transform:'translate(-50%,-50%) scale(1)',opacity:0}],{duration:ms,easing:'ease-out',fill:'forwards'});
+      s.animate([{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.85},{opacity:0}],{duration:ms,fill:'forwards'})}
+    after(()=>{b.remove();s.remove()},ms)}
   function burst(x,y,items,n){
-    for(let i=0;i<n;i++){
-      const e=document.createElement('div');e.className='bit';e.textContent=items[i%items.length];
-      e.style.left=x+'px';e.style.top=y+'px';fx.appendChild(e);
+    for(let i=0;i<n;i++){const e=mk('bit',items[i%items.length]);e.style.left=x+'px';e.style.top=y+'px';fx.appendChild(e);
       const a=Math.random()*Math.PI*2,d=120+Math.random()*260;
-      if(reduce){setTimeout(()=>e.remove(),600);continue}
-      e.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-80}px) rotate(${Math.random()*720-360}deg)`,opacity:0}],{duration:1300+Math.random()*500,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>e.remove();
-    }
-  }
-  function sharkAttack(){
-    if(busy)return;busy=1;
-    const W=innerWidth,H=innerHeight;
-    if(reduce){shout('🦈 CHOMP!','The shark bit your ship!',1800);setTimeout(()=>{busy=0},1900);return}
-    const water=document.createElement('div');water.className='water';
-    const ship=document.createElement('div');ship.className='ship';ship.textContent='⛵';
-    const flash=document.createElement('div');flash.className='flash';
-    fx.append(water,ship);
-    const wrap=document.createElement('div');wrap.innerHTML=SHARK;const shark=wrap.firstElementChild;fx.appendChild(shark);
-    fx.appendChild(flash);
-    water.animate([{opacity:0},{opacity:1}],{duration:300,fill:'forwards'});
-    ship.animate([{transform:'translateX(-50%) translateY(0) rotate(-3deg)'},{transform:'translateX(-50%) translateY(-8px) rotate(3deg)'},{transform:'translateX(-50%) translateY(0) rotate(-3deg)'}],{duration:900,iterations:1});
-    const sw=shark.getBoundingClientRect().width||300;
-    const mid=W/2-sw*.7;
-    shark.animate([
-      {transform:`translateX(${-sw-40}px) translateY(10px)`},
-      {transform:`translateX(${mid}px) translateY(-10px) rotate(-6deg)`,offset:.5},
-      {transform:`translateX(${W+40}px) translateY(10px)`}
-    ],{duration:2600,easing:'ease-in-out',fill:'forwards'});
-    setTimeout(()=>{
-      document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),550);
-      flash.animate([{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:900});
-      shout('🦈 CHOMP!','The shark bit your ship! Try the next one, matey!',1900);
-      burst(W/2,H*.8,['🪵','💥','🪵','🌊','⚓'],16);
-      ship.animate([{transform:'translateX(-50%) rotate(0)'},{transform:'translateX(-50%) rotate(-24deg) translateY(30px)',offset:.3},{transform:'translateX(-50%) rotate(-14deg) translateY(16px)'}],{duration:900,fill:'forwards',easing:'ease-out'});
-    },1300);
-    setTimeout(()=>{
-      fx.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'}).onfinish=()=>{fx.getAnimations().forEach(a=>a.cancel());fx.innerHTML='';busy=0};
-    },2900);
-  }
+      if(reduce){after(()=>e.remove(),600);continue}
+      e.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-80}px) rotate(${Math.random()*720-360}deg)`,opacity:0}],{duration:1300+Math.random()*500,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>e.remove()}}
+  function scene(bad,k){
+    reset();
+    const sc=mk('sc'),dim=mk('dim'+(bad?' bad':'')),sw=mk('shipw',SHIP);sw.style.left=xPct(k)+'%';
+    sc.append(dim,mk('isl','🏝️'),sw,mk('water'),mk('vl',dots(k)));fx.appendChild(sc);
+    dim.animate([{opacity:0},{opacity:1}],{duration:250,fill:'forwards'});
+    sw.animate([{transform:'translateX(-50%) translateY(0)'},{transform:'translateX(-50%) translateY(-9px)'},{transform:'translateX(-50%) translateY(0)'}],{duration:1500,iterations:Infinity,easing:'ease-in-out'});
+    sw.querySelector('.flag').animate([{transform:'scaleX(1)'},{transform:'scaleX(.7) skewY(8deg)'}],{duration:240,iterations:Infinity,direction:'alternate'});
+    return{sc,sw,svg:sw.querySelector('.shipsvg')}}
+  function gust(sc,r){
+    const W=innerWidth,y0=r.top+r.height*.1,y1=r.top+r.height*.85;
+    for(let i=0;i<19;i++){const em=i>=14,w=mk(em?'wi':'wd',em?'💨':''),len=em?0:140+Math.random()*260;
+      if(!em)w.style.width=len+'px';w.style.top=(y0+Math.random()*(y1-y0))+'px';sc.appendChild(w);
+      w.animate([{transform:`translateX(${-len-80}px)`,opacity:0},{opacity:1,offset:.2},{transform:`translateX(${W+len+80}px)`,opacity:0}],{duration:900+Math.random()*500,delay:Math.random()*450,easing:'ease-in',fill:'both'})}}
   function cheer(){
-    if(busy)return;busy=1;
-    shout('ARRR! 🏴‍☠️','Correct! Ye be a true pirate!',1500);
-    burst(innerWidth/2,innerHeight*.55,['🪙','💰','⭐','🪙','🏆'],22);
-    setTimeout(()=>busy=0,1500);
-  }
-  window.pearlShark=sharkAttack;window.pearlCheer=cheer;
+    const from=sv.voyage>=N?0:(sv.voyage||0),to=from+1,arrive=to>=N;
+    sv.voyage=to;sv.streak=(sv.streak||0)+1;const st=sv.streak;upd();refreshVoy();
+    if(arrive){sv.trips=(sv.trips||0)+1;addXP(30);toast('🏝️ Treasure Island! +30 XP');setTimeout(()=>{if(sv.voyage>=N){sv.voyage=0;upd();refreshVoy()}},3400)}
+    const big=arrive?'LAND HO! 🏝️':'GUST O’ WIND! 💨',sub=arrive?'Ye reached Treasure Island! +30 XP':(st>=3?'🔥 '+st+' in a row! Full sail ahead!':'Correct! The wind fills yer sails!');
+    if(reduce){reset();shout(big,sub,1800);return}
+    const S=scene(false,from),H=innerHeight,vl=S.sc.querySelector('.vl');
+    gust(S.sc,S.sw.getBoundingClientRect());
+    after(()=>shout(big,sub,arrive?2400:1700),450);
+    S.sw.animate([{left:xPct(from)+'%'},{left:xPct(to)+'%'}],{duration:1500,delay:350,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'});
+    S.sw.querySelector('.sail').animate([{transform:'scaleX(1)'},{transform:'scaleX(1.3) skewY(-3deg)',offset:.2},{transform:'scaleX(1.22)',offset:.85},{transform:'scaleX(1)'}],{duration:1900,delay:150});
+    S.svg.animate([{transform:'rotate(0)'},{transform:'rotate(5deg)',offset:.3},{transform:'rotate(1.5deg)',offset:.8},{transform:'rotate(0)'}],{duration:1900,delay:250});
+    after(()=>every(()=>{const r=S.sw.getBoundingClientRect(),f=mk('foam');f.style.left=(r.left+r.width*(.1+Math.random()*.12))+'px';f.style.top=(H*.62+Math.random()*10)+'px';S.sc.appendChild(f);
+      f.animate([{transform:'translate(0,0) scale(1)',opacity:.9},{transform:`translate(${-30-Math.random()*50}px,${6+Math.random()*10}px) scale(.2)`,opacity:0}],{duration:700}).onfinish=()=>f.remove()},60,1500),350);
+    after(()=>{vl.innerHTML=dots(to);vl.animate([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:450});
+      burst(innerWidth*xPct(to)/100,H*.5,arrive?['🪙','💰','⭐','🏆']:['🪙','⭐','🪙'],arrive?34:14)},1700);
+    finish(arrive?3400:2500)}
+  function bite(){
+    sv.streak=0;if(sv.voyage>=N)sv.voyage=0;upd();refreshVoy();
+    if(reduce){reset();shout('🦈 CHOMP!','The shark bit your ship!',1800);return}
+    const S=scene(true,sv.voyage||0),W=innerWidth,H=innerHeight,r=S.sw.getBoundingClientRect(),cx=r.left+r.width/2,hy=r.top+r.height*.88;
+    S.sw.querySelector('.sail').animate([{transform:'scaleX(1)'},{transform:'scaleX(.8)'}],{duration:400,fill:'forwards'});
+    after(()=>shout('','Uh oh… something’s lurking below…',1300),150);
+    const fw=Math.min(130,Math.max(70,W*.12)),fin=mk('fin',FIN);
+    after(()=>{S.sc.appendChild(fin);
+      fin.animate([{transform:`translateX(${-fw-20}px)`},{transform:`translateX(${cx*.5}px) translateY(-5px)`,offset:.5},{transform:`translateX(${cx-fw/2}px)`}],{duration:950,easing:'ease-in',fill:'forwards'});
+      every(()=>{const p=mk('rip');p.style.left=(fin.getBoundingClientRect().left+fw*.2)+'px';S.sc.appendChild(p);p.animate([{transform:'scale(.4)',opacity:1},{transform:'scale(2.2)',opacity:0}],{duration:700}).onfinish=()=>p.remove()},90,950)},250);
+    after(()=>{
+      fin.remove();burst(cx,H*.62,['💦','🌊','💦'],8);
+      const SW=Math.min(420,Math.max(220,W*.34)),cy=hy+SW*.323,dy=H+SW*.55-cy,sh=mk('shark',SHARK),jaw=sh.querySelector('.jaw');
+      sh.style.cssText=`width:${SW}px;left:${cx-SW/2}px;top:${cy-SW/4}px`;S.sc.appendChild(sh);
+      sh.animate([{transform:`translateY(${dy}px) rotate(-97deg)`},{transform:'translateY(0) rotate(-88deg)'}],{duration:480,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'});
+      after(()=>{
+        jaw.animate([{transform:'rotate(38deg)'},{transform:'rotate(0deg)'}],{duration:130,easing:'ease-in',fill:'forwards'});
+        S.svg.querySelectorAll('.bt').forEach((c,i)=>c.animate([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:160,delay:i*30,fill:'forwards',easing:'ease-out'}));
+        S.svg.animate([{transform:'rotate(0) translateY(0)'},{transform:'rotate(-16deg) translateY(26px)',offset:.25},{transform:'rotate(-10deg) translateY(16px)'}],{duration:900,fill:'forwards',easing:'ease-out'});
+        document.body.classList.add('shake');after(()=>document.body.classList.remove('shake'),550);
+        const fl=mk('flash');fx.appendChild(fl);fl.animate([{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:900});
+        shout('🦈 CHOMP!','The shark bit your ship! Try again, matey!',1800);
+        burst(cx,hy,['🪵','💥','🪵','🌊','⚓'],16)},500);
+      after(()=>sh.animate([{transform:'translateY(0) rotate(-88deg)'},{transform:`translateY(${dy}px) rotate(-100deg)`}],{duration:650,easing:'ease-in',fill:'forwards'}),1200)},1250);
+    finish(3100)}
+  window.pearlShark=bite;window.pearlCheer=cheer;
 })();
 </script>
 </body>
