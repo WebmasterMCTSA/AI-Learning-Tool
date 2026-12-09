@@ -73,6 +73,53 @@ h2{font-size:clamp(30px,6vw,52px);margin-bottom:12px}
 .bub{display:none;background:var(--bg);border:3px solid var(--gold);padding:8px 10px;font-size:13px;max-width:210px}.bub.show{display:block}
 .quip{position:fixed;top:64px;left:50%;transform:translate(-50%,-160px);background:var(--fg);color:var(--bg);padding:10px 16px;border-left:6px solid var(--red);z-index:9;max-width:min(92vw,420px);transition:transform .3s;font-style:italic}.quip.show{transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== BIGGER, CENTERED, MORE FUN ===== */
+body{font-size:22px}
+main{display:flex}
+.slide{max-width:1100px;width:100%;margin:auto;text-align:center}
+.eyebrow{font-size:16px}
+h2{font-size:clamp(42px,8vw,80px)}
+.lead{font-size:clamp(22px,3vw,30px);margin-left:auto;margin-right:auto}
+.cards{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{text-align:center}
+.card h3{font-size:30px}
+.card p,.card ul{font-size:21px}
+.card ul{list-style-position:inside;padding-left:0}
+.card ul li{margin:6px 0}
+.q{text-align:center}
+.qh{font-size:clamp(26px,4vw,38px);margin:10px 0 14px}
+.res{font-size:22px;text-align:center}
+.ans{font-size:clamp(20px,2.6vw,26px);text-align:center;padding:16px 18px;min-height:64px;border-radius:12px;transition:transform .12s,border-color .12s}
+.ans:hover:not(:disabled){transform:scale(1.03)}
+.btn{font-size:16px;padding:14px 26px;min-height:56px;border-radius:10px}
+.top b{font-size:26px}
+.chip{font-size:15px}
+.bank{font-size:56px}
+.sub,.gate{font-size:18px}
+.sea{min-height:460px}
+.shop{font-size:18px}
+.badge{font-size:18px}
+.ranks span{font-size:15px}
+.bub{font-size:20px;max-width:280px}
+.toast,.quip{font-size:20px}
+.dots button{width:18px;height:18px}
+.btn.p{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 18px var(--gold)}}
+.ans.c{animation:cheer .5s}
+@keyframes cheer{30%{transform:scale(1.08) rotate(-1.5deg)}60%{transform:scale(1.04) rotate(1.5deg)}}
+.ans.w{animation:wrong .4s}
+@keyframes wrong{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
+#fx .flash{position:absolute;inset:0;background:radial-gradient(transparent 30%,rgba(229,84,63,.75));opacity:0}
+#fx .water{position:absolute;left:0;right:0;bottom:0;height:42vh;background:linear-gradient(transparent,rgba(15,74,90,.85));opacity:0}
+#fx .ship{position:absolute;left:50%;bottom:9vh;font-size:clamp(110px,20vw,190px);line-height:1;transform:translateX(-50%);filter:drop-shadow(0 8px 6px rgba(0,0,0,.5))}
+#fx .shark{position:absolute;bottom:11vh;left:0;width:clamp(200px,32vw,340px)}
+#fx .big{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);font:900 clamp(44px,11vw,120px) Palatino,Georgia,serif;color:#fff;text-shadow:0 5px 0 #a8281b,0 0 28px #e5543f;text-align:center;white-space:nowrap}
+#fx .sub2{position:absolute;left:50%;top:44%;transform:translateX(-50%);font:700 clamp(20px,3.6vw,34px) Palatino,Georgia,serif;color:#f3e7c9;text-shadow:0 2px 0 #1a1008;text-align:center;width:90vw}
+#fx .bit{position:absolute;font-size:clamp(28px,5vw,44px)}
+body.shake{animation:quake .5s}
+@keyframes quake{20%{transform:translate(-12px,6px)}40%{transform:translate(12px,-8px)}60%{transform:translate(-8px,-4px)}80%{transform:translate(8px,6px)}}
 </style>
 </head>
 <body>
@@ -103,7 +150,7 @@ function upd(){
  $("chip").innerHTML=RANKS[rk()][1]+" · <span>"+sv.xp+" XP</span>";$("ccount").textContent=sv.crackers;save()}
 const rows=(a)=>a.map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("");
 const SL=[
-{t:"Welcome",h:()=>`<div class="eyebrow">Captain’s log · Day 1</div><h2>Using AI well<br>is a skill.</h2><p class="lead">Ahoy, matey! In a few short slides you’ll learn what AI is, how to use it for school without cheating yourself, and how to stay safe. Then play the pirate treasure-clicker to earn titles up to <b>Pirate Legend</b>.</p><div class="cards">${rows([["5 min","Short lessons, one idea per slide."],["Quiz","Pass the knowledge check for XP and a badge."],["Game","Answer questions to dig up doubloons."]])}</div><p class="lead" style="margin-top:16px;font-size:14px">Tip: use the arrow keys or the buttons below. Your school’s AI policy always comes first.</p>`},
+{t:"Welcome",h:()=>`<div class="eyebrow">Captain’s log · Day 1</div><h2>Using AI well<br>is a skill.</h2><p class="lead">Ahoy, matey! In a few short slides you’ll learn what AI is, how to use it for school without cheating yourself, and how to stay safe. Then play the pirate treasure-clicker to earn titles up to <b>Pirate Legend</b>.</p><div class="cards">${rows([["5 min","Short lessons, one idea per slide."],["Quiz","Pass the knowledge check for XP and a badge."],["Game","Answer questions to dig up doubloons."]])}</div><p class="lead" style="margin-top:16px;font-size:18px">Tip: use the arrow keys or the buttons below. Your school’s AI policy always comes first.</p>`},
 {t:"What is AI?",h:()=>`<div class="eyebrow">Lesson 1 of 4</div><h2>What is AI?</h2><p class="lead">AI is software that learns patterns from data to do tasks that usually need human thinking.</p><div class="cards">${rows([["It’s everywhere","Voice assistants, video suggestions, spam filters and photo filters all use AI."],["Generative AI","Chatbots and image tools create new text or pictures by predicting what comes next."],["A tool, not a person","AI doesn’t truly understand or care. It can be helpful and still be wrong, so you stay in charge."]])}</div>`},
 {t:"How AI learns",h:()=>`<div class="eyebrow">Lesson 2 of 4</div><h2>How AI learns</h2><p class="lead">AI learns from examples. What goes in shapes what comes out.</p><div class="cards">${rows([["Training data","It studies millions of examples and finds patterns instead of memorizing rules."],["Bias in, bias out","If the data leaves people out or repeats stereotypes, the AI can too. Ask whose view is missing."],["Hallucinations","AI can invent facts and fake sources while sounding sure. Confidence is not accuracy."]])}</div>`},
 {t:"Tools & prompts",h:()=>`<div class="eyebrow">Lesson 3 of 4</div><h2>Tools &amp; better prompts</h2><p class="lead">Pick the right tool, make sure it’s allowed, then ask clearly.</p><div class="cards">${rows([["Tools","Chatbots explain and quiz. Translators, image makers, coding helpers and flashcard makers use AI too."],["Goal + context + format","“Explain the causes of the Civil War in 5 bullets for a 10th grader” beats “help”."],["Ask it to teach","Try “Explain step by step, then quiz me.” Follow up, because the first answer is a draft."]])}</div>`},
@@ -129,10 +176,10 @@ const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 /* generic question UI: q=[text,[opts],correct,explain] */
 function ask(box,q,done){
  const o=shuf(q[1].map((t,i)=>({t,ok:i===q[2]}))),d=document.createElement("div");
- d.innerHTML=`<h3 style="font-size:20px;margin:8px 0">${q[0]}</h3>`;let fin=false;
+ d.innerHTML=`<h3 class="qh">${q[0]}</h3>`;let fin=false;
  o.forEach(x=>{const b=document.createElement("button");b.className="ans";b.textContent=x.t;
   b.onclick=()=>{if(fin)return;fin=true;d.querySelectorAll(".ans").forEach(z=>z.disabled=true);
-   o.forEach(y=>{if(y.ok)y.b.classList.add("c")});if(!x.ok)b.classList.add("w");
+   o.forEach(y=>{if(y.ok)y.b.classList.add("c")});if(!x.ok){b.classList.add("w");window.pearlShark&&pearlShark()}else{window.pearlCheer&&pearlCheer()}
    const r=document.createElement("div");r.className="res";r.textContent=(x.ok?"Correct! ":"Not quite. ")+q[3];d.appendChild(r);
    const n=document.createElement("button");n.className="btn p";n.textContent="Continue";n.onclick=()=>done(x.ok);d.appendChild(n);n.focus()};
   x.b=b;d.appendChild(b)});
@@ -223,7 +270,7 @@ function refresh(){
  $("gate").textContent=(30-sv.clicks%30)+" digs until the next captain’s challenge";
  const s=$("shop");let h=`<div class="shop"><span>⛏️ Golden Shovel (Lv ${sv.shovel})<small>+2 per click</small></span><button class="btn" data-s="1" ${sv.coins<shCost()?"disabled":""}>🪙 ${fn(shCost())}</button></div>`;
  UP.forEach((u,i)=>{const lk=rk()<u[4];h+=`<div class="shop"><span>${u[1]} ${u[0]} ×${sv.owned[i]||0}<small>${lk?"Needs title: "+RANKS[u[4]][1]:"+"+u[3]+" per second"}</small></span><button class="btn" data-u="${i}" ${lk||sv.coins<cost(i)?"disabled":""}>🪙 ${fn(cost(i))}</button></div>`});
- h+=`<h3 style="margin:14px 0 4px;font-size:16px">🎨 Decorations · unlock by digging</h3>`;
+ h+=`<h3 style="margin:14px 0 4px;font-size:22px">🎨 Decorations · unlock by digging</h3>`;
  DECO.forEach((d,i)=>{const lk=sv.clicks<d[1],own=sv.deco[d[0]],on=sv[d[4]]===d[5];h+=`<div class="shop"><span>${d[2]}<small>${lk?"🔒 Unlocks at "+d[1]+" digs ("+sv.clicks+"/"+d[1]+")":(d[4]=="skin"?"Chest skin":"Sea background")+(on?" · equipped":"")}</small></span><button class="btn" data-d="${i}" ${!own&&(lk||sv.coins<d[3])?"disabled":""}>${own?(on?"Remove":"Equip"):"🪙 "+fn(d[3])}</button></div>`});
  s.innerHTML=h;
  s.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const d=DECO[+b.dataset.d];if(!sv.deco[d[0]]){if(sv.clicks<d[1]||sv.coins<d[3])return;sv.coins-=d[3];sv.deco[d[0]]=1;sv[d[4]]=d[5]}else sv[d[4]]=sv[d[4]]===d[5]?"":d[5];upd();buildGame()});
@@ -237,6 +284,76 @@ setInterval(()=>{const n=Date.now(),dt=(n-lt)/1000;lt=n;const c=cps();
   s.querySelectorAll("[data-u]").forEach(b=>{const i=+b.dataset.u;b.disabled=rk()<UP[i][4]||sv.coins<cost(i)})}},250);
 setInterval(upd,5000);
 go(0);
+</script>
+<script>
+(function(){
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const fx=document.createElement('div');fx.id='fx';fx.setAttribute('aria-hidden','true');
+  document.body.appendChild(fx);
+  const SHARK=`<svg class="shark" viewBox="-10 0 240 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 55 L-8 28 L28 52 L-8 84Z" fill="#587684"/>
+    <path d="M10 55Q60 18 130 32Q184 42 218 58Q184 82 130 79Q60 86 10 55Z" fill="#6f8c9b"/>
+    <path d="M30 62Q100 84 215 60Q184 82 130 79Q60 86 30 62Z" fill="#e8eef0"/>
+    <path d="M92 34L118 2L138 34Z" fill="#587684"/>
+    <circle cx="165" cy="48" r="6" fill="#fff"/><circle cx="167" cy="48" r="3" fill="#111"/>
+    <path d="M150 62Q185 70 214 60" stroke="#3b0d0d" stroke-width="4" fill="none"/>
+    <path d="M156 63l5 9 5-8 5 9 5-8 5 8 5-8 5 7 5-7" fill="#fff" stroke="#999" stroke-width=".8"/>
+  </svg>`;
+  let busy=0;
+  function shout(big,sub,ms){
+    const b=document.createElement('div');b.className='big';b.textContent=big;
+    const s=document.createElement('div');s.className='sub2';s.textContent=sub;
+    fx.append(b,s);
+    if(!reduce)b.animate([{transform:'translate(-50%,-50%) scale(.2) rotate(-8deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1.15) rotate(3deg)',opacity:1,offset:.25},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.8},{transform:'translate(-50%,-50%) scale(1)',opacity:0}],{duration:ms,easing:'ease-out'});
+    setTimeout(()=>{b.remove();s.remove()},ms);
+  }
+  function burst(x,y,items,n){
+    for(let i=0;i<n;i++){
+      const e=document.createElement('div');e.className='bit';e.textContent=items[i%items.length];
+      e.style.left=x+'px';e.style.top=y+'px';fx.appendChild(e);
+      const a=Math.random()*Math.PI*2,d=120+Math.random()*260;
+      if(reduce){setTimeout(()=>e.remove(),600);continue}
+      e.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-80}px) rotate(${Math.random()*720-360}deg)`,opacity:0}],{duration:1300+Math.random()*500,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>e.remove();
+    }
+  }
+  function sharkAttack(){
+    if(busy)return;busy=1;
+    const W=innerWidth,H=innerHeight;
+    if(reduce){shout('🦈 CHOMP!','The shark bit your ship!',1800);setTimeout(()=>{busy=0},1900);return}
+    const water=document.createElement('div');water.className='water';
+    const ship=document.createElement('div');ship.className='ship';ship.textContent='⛵';
+    const flash=document.createElement('div');flash.className='flash';
+    fx.append(water,ship);
+    const wrap=document.createElement('div');wrap.innerHTML=SHARK;const shark=wrap.firstElementChild;fx.appendChild(shark);
+    fx.appendChild(flash);
+    water.animate([{opacity:0},{opacity:1}],{duration:300,fill:'forwards'});
+    ship.animate([{transform:'translateX(-50%) translateY(0) rotate(-3deg)'},{transform:'translateX(-50%) translateY(-8px) rotate(3deg)'},{transform:'translateX(-50%) translateY(0) rotate(-3deg)'}],{duration:900,iterations:1});
+    const sw=shark.getBoundingClientRect().width||300;
+    const mid=W/2-sw*.7;
+    shark.animate([
+      {transform:`translateX(${-sw-40}px) translateY(10px)`},
+      {transform:`translateX(${mid}px) translateY(-10px) rotate(-6deg)`,offset:.5},
+      {transform:`translateX(${W+40}px) translateY(10px)`}
+    ],{duration:2600,easing:'ease-in-out',fill:'forwards'});
+    setTimeout(()=>{
+      document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),550);
+      flash.animate([{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:900});
+      shout('🦈 CHOMP!','The shark bit your ship! Try the next one, matey!',1900);
+      burst(W/2,H*.8,['🪵','💥','🪵','🌊','⚓'],16);
+      ship.animate([{transform:'translateX(-50%) rotate(0)'},{transform:'translateX(-50%) rotate(-24deg) translateY(30px)',offset:.3},{transform:'translateX(-50%) rotate(-14deg) translateY(16px)'}],{duration:900,fill:'forwards',easing:'ease-out'});
+    },1300);
+    setTimeout(()=>{
+      fx.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'}).onfinish=()=>{fx.getAnimations().forEach(a=>a.cancel());fx.innerHTML='';busy=0};
+    },2900);
+  }
+  function cheer(){
+    if(busy)return;busy=1;
+    shout('ARRR! 🏴‍☠️','Correct! Ye be a true pirate!',1500);
+    burst(innerWidth/2,innerHeight*.55,['🪙','💰','⭐','🪙','🏆'],22);
+    setTimeout(()=>busy=0,1500);
+  }
+  window.pearlShark=sharkAttack;window.pearlCheer=cheer;
+})();
 </script>
 </body>
 </html>
